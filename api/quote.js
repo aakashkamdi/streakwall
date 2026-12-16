@@ -16,14 +16,20 @@ const lines=p=>{const n=new Date(Date.now()+330*60000),y=n.getUTCFullYear(),m=n.
     const x=fmt(Math.round((Date.UTC(y,b,1)-tod)/864e5),t);if(x)out.push(x)}
   for(const g of p.getAll('goal')){const i=g.lastIndexOf(':'),nm=g.slice(0,i).replace(/[^\w .,'&-]/g,'').slice(0,28),d=Date.parse(g.slice(i+1)+'T00:00:00Z');if(i<1||!nm||isNaN(d))continue;const x=fmt(Math.round((d-tod)/864e5),nm);if(x)out.push(x)}
   return out.slice(0,2)};
-const svg=(W,H,quote,st,extra,P,withQuote=true)=>{const S=ST[st],top=H*0.364,bot=H*0.849,pad=W*0.1,max=W-pad*2;let fs=W*0.108,L;
-  for(;;){L=wrap(quote.t,max,fs);if(L.length*fs*1.18+fs*1.5<=bot-top||fs<W*0.04)break;fs-=2}
+const svg=(W,H,quote,st,extra,P,withQuote=true)=>{const S=ST[st];
+  // A wide canvas, a tablet on its side, gets its own band: the text scales with the short side, and the
+  // countdown has to fit between the quote and the credit line instead of running off the bottom.
+  const wide=W>H,short=Math.min(W,H),cds=extra||[],cdStep=short*0.05;
+  const top=wide?H*0.13:H*0.364,bot=wide?H*0.79:H*0.849,pad=W*0.1,max=W-pad*2;
+  let fs=wide?short*0.095:W*0.108,L;
+  for(;;){L=wrap(quote.t,max,fs);const need=L.length*fs*1.18+fs*1.5+(wide?cds.length*cdStep:0);
+    if(need<=bot-top||fs<(wide?short*0.045:W*0.04))break;fs-=2}
   const lh=fs*1.18,bh=L.length*lh+fs*1.5;let y=top+((bot-top)-bh)/2+fs;
   // The quote is optional on a photo wallpaper; the countdown then sits on its own, lower down.
   let tx='';if(withQuote){for(const l of L){tx+=`<text x="${pad}" y="${y.toFixed(1)}" font-family="Instrument Serif" font-size="${fs.toFixed(1)}" fill="${S.fg}">${esc(l)}</text>`;y+=lh}}
   const au=withQuote?`<text x="${pad}" y="${(y+fs*0.5).toFixed(1)}" font-family="Inter" font-size="${(W*0.03).toFixed(1)}" letter-spacing="${(W*0.004).toFixed(1)}" fill="${S.mu}">${esc(quote.a.toUpperCase())}</text>`:'';
-  const cdTop=withQuote?y+fs*0.5+W*0.075:H*0.72;
-  const cd=(extra||[]).map((e,i)=>`<text x="${pad}" y="${(cdTop+i*W*0.05).toFixed(1)}" font-family="Inter" font-size="${(W*0.026).toFixed(1)}" fill="${S.mu}" fill-opacity="0.75">${esc(e)}</text>`).join('');
+  const cdTop=!withQuote?(wide?H*0.60:H*0.72):(wide?Math.min(y+fs*0.5+short*0.075,H*0.88-Math.max(0,cds.length-1)*cdStep):y+fs*0.5+W*0.075);
+  const cd=cds.map((e,i)=>`<text x="${pad}" y="${(cdTop+i*cdStep).toFixed(1)}" font-family="Inter" font-size="${(W*0.026).toFixed(1)}" fill="${S.mu}" fill-opacity="0.75">${esc(e)}</text>`).join('');
   // The scrim follows what is drawn on top: a quote needs it most, a countdown line some, a bare photo little.
   const scrim=withQuote?0.42:((extra||[]).length?0.3:0.12);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S.a}"/><stop offset="1" stop-color="${S.b}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/>${P?`<image href="${P.href}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/><rect width="${W}" height="${H}" fill="#000" fill-opacity="${scrim}"/><text x="${W/2}" y="${(H*0.955).toFixed(1)}" font-family="Inter" font-size="${(W*0.016).toFixed(1)}" fill="#fff" fill-opacity=".6" text-anchor="middle">${esc(P.credit)}</text>`:''}${tx}${au}${cd}</svg>`};
