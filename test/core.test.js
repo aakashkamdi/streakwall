@@ -1,0 +1,25 @@
+// Run with: npm test. Uses a throwaway local store file and stub provider replies; never touches real storage.
+const test=require('node:test'),assert=require('node:assert'),os=require('os'),path=require('path'),fs=require('fs');
+process.env.ENC_KEY='test-key';delete process.env.BLOB_READ_WRITE_TOKEN;
+process.env.LOCAL_STORE=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'sw-')),'store.json');
+const store=require('../lib/store'),{enc,dec,sha}=require('../lib/crypto'),getData=require('../lib/data'),{cleanCfg}=require('../lib/util');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const whoopRec=id=>({id,eh:sha('E'),cfg:{goal:{name:'G'},integ:{whoop:true},cards:[]},sec:enc({whoop:{cid:'c',secret:'s',rt:'R1'}})});
+global.fetch=async u=>{await wait(100);return{ok:true,status:200,json:async()=>(/token/.test(u)?{access_token:'a',refresh_token:'R2',expires_in:3600}:{records:[]})}};
+
+test('a setup deleted during a token refresh stays deleted',async()=>{
+  await store.set('u:D',whoopRec('D'));const render=getData(await store.get('u:D'));await wait(20);
+  await store.del('u:D');await render;assert.strictEqual(await store.get('u:D'),null);});
+
+test('a renewed refresh token is still saved',async()=>{
+  await store.set('u:K',whoopRec('K'));await getData(await store.get('u:K'));
+  assert.strictEqual(dec((await store.get('u:K')).sec).whoop.rt,'R2');});
+
+test('hand-logged km: Sunday counts as last week, Monday as this week (IST)',async()=>{
+  const real=Date.now;Date.now=()=>Date.parse('2026-12-13T19:00:00Z');// Monday 14 Dec, 00:30 IST
+  try{const d=await getData({id:'M',cfg:{integ:{manual:true},cards:[]},sec:'',log:{'2026-12-13':{run:5},'2026-12-14':{run:3}}});
+    assert.strictEqual(d.by.run.week,3);assert.strictEqual(d.by.run.lastWeek,5);}finally{Date.now=real}});
+
+test('cleanCfg clamps a huge phone size and unknown looks',()=>{
+  const c=cleanCfg({phone:'9999x9999',look:'nope'});const [w,h]=c.phone.split('x').map(Number);
+  assert.ok(w*h<=12e6&&w<=4000&&h<=6000);assert.strictEqual(c.look,'grid');});
