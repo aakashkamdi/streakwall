@@ -31,15 +31,23 @@ test('trained-days grid: only days with km count, streak runs back from today',a
     const s=svg(cleanCfg({fill:'trained',goal:{name:'G',date:'2027-01-31',start:'2026-12-10'}}),d,new Date(now));
     assert.match(s,/STREAK 2 DAYS/);assert.match(s,/3 OF 7 DAYS TRAINED/);}finally{Date.now=real}});
 
-test('photo: NASA pictures with a copyright holder are skipped, other image hosts refused',async()=>{
-  const photo=require('../lib/photo'),real=global.fetch;const img='https://apod.nasa.gov/apod/image/x.jpg';
-  global.fetch=async u=>/apod-basic\?/.test(u)?{status:200,json:async()=>[{media_type:'image',url:img},{media_type:'image',copyright:'Someone',url:'https://apod.nasa.gov/apod/image/c.jpg'},{media_type:'image',url:'https://evil.example/x.jpg'}]}
+test('photo: NASA pictures come from the image library, and other hosts are refused',async()=>{
+  const photo=require('../lib/photo'),real=global.fetch,img='https://images-assets.nasa.gov/image/PIA1/PIA1~orig.jpg';
+  global.fetch=async u=>/\/search\?/.test(u)?{status:200,json:async()=>({collection:{items:[{href:'https://images-api.nasa.gov/asset/PIA1',data:[{title:'A nebula'}]}]}})}
+    :/\/asset\/PIA1$/.test(u)?{ok:true,status:200,json:async()=>[img,'https://images-assets.nasa.gov/image/PIA1/metadata.json']}
     :{ok:true,status:200,headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer};
   try{await store.del('ph:nasa::'+new Date(Date.now()+19800000).toISOString().slice(0,10));const p=await photo.get({src:'nasa'},1179,2556);
-    assert.match(p.href,/^data:image\/jpeg;base64,/);assert.match(p.credit,/^NASA APOD/);}finally{global.fetch=real}});
+    assert.match(p.href,/^data:image\/jpeg;base64,/);assert.match(p.credit,/^NASA/);}finally{global.fetch=real}});
+
+test('photo: Openverse pictures on an unknown host are refused',async()=>{
+  const photo=require('../lib/photo'),real=global.fetch,img='https://upload.wikimedia.org/wikipedia/commons/x.jpg';
+  global.fetch=async u=>/api\.openverse\.org\/v1\/images/.test(u)?{status:200,json:async()=>({results:[{url:'https://evil.example/x.jpg',width:2000,height:3000},{url:img,width:2000,height:3000,creator:'A Person',license:'cc0'}]})}
+    :{ok:true,status:200,headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer};
+  try{await store.del('ph:openverse:forest:'+new Date(Date.now()+19800000).toISOString().slice(0,10));const p=await photo.get({src:'openverse',theme:'forest'},1179,2556);
+    assert.match(p.href,/^data:image\/jpeg;base64,/);assert.match(p.credit,/Openverse/);}finally{global.fetch=real}});
 
 test('photo: a failed pick is not retried straight away',async()=>{
   const photo=require('../lib/photo'),real=global.fetch;let calls=0;global.fetch=async()=>{calls++;throw new Error('down')};
-  try{await store.del('ph:unsplash:ocean:'+new Date(Date.now()+19800000).toISOString().slice(0,10));process.env.UNSPLASH_KEY='k';
-    await assert.rejects(photo.get({src:'unsplash',theme:'ocean'},1179,2556));await assert.rejects(photo.get({src:'unsplash',theme:'ocean'},1179,2556));
-    assert.strictEqual(calls,1);}finally{global.fetch=real;delete process.env.UNSPLASH_KEY}});
+  try{await store.del('ph:openverse:ocean:'+new Date(Date.now()+19800000).toISOString().slice(0,10));
+    await assert.rejects(photo.get({src:'openverse',theme:'ocean'},1179,2556));await assert.rejects(photo.get({src:'openverse',theme:'ocean'},1179,2556));
+    assert.strictEqual(calls,1);}finally{global.fetch=real}});

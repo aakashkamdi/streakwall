@@ -25,7 +25,7 @@ const svg=(W,H,quote,st,extra,P)=>{const S=ST[st],top=H*0.364,bot=H*0.849,pad=W*
 module.exports=async(req,res)=>{if(limit(req,res,'quote',120,60000))return;const p=q(req);
   const [W,H]=phoneSize(p.get('phone')).split('x').map(Number);const st=ST[p.get('style')]?p.get('style'):'mono';const cat=CATS.includes(p.get('cat'))?p.get('cat'):'all';
   const quote=pick(cat,Date.now());if(!quote){res.statusCode=404;return res.end('no quote')}
-  // photo style: today's NASA or Unsplash picture behind the text (a plain dark ground if it cannot be fetched)
+  // photo style: today's NASA or Openverse picture behind the text (a plain dark ground if it cannot be fetched)
   const P=st==='photo'?await require('../lib/photo').get({src:p.get('src'),theme:p.get('theme')},W,H).catch(()=>null):null;
   const buf=new Resvg(svg(W,H,quote,st,lines(p),P),{font:{fontFiles:F,loadSystemFonts:false,defaultFontFamily:'Inter'}}).render().asPng();
   res.setHeader('content-type','image/png');res.setHeader('cache-control','public, max-age=0, s-maxage=900');res.setHeader('x-robots-tag','noindex');res.end(buf)};

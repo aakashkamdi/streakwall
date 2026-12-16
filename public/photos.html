@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Photos · Streakwall</title>
-<meta name="description" content="A new photo on your lock screen every morning, from NASA or Unsplash, with a quote and your countdown on top.">
+<meta name="description" content="A new photo on your lock screen every morning, from NASA or the open commons, with a quote and your countdown on top.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg">
 <style>
@@ -33,8 +33,8 @@ select:focus,input:focus{outline:none;border-color:var(--g)}
 <div class="box"><h2>1 &nbsp; YOUR SCREEN</h2>
 <div class="grid"><div><label for="brand">DEVICE</label><select id="brand"></select></div><div><label for="model">MODEL</label><select id="model"></select></div></div></div>
 <div class="box"><h2>2 &nbsp; THE PHOTO</h2>
-<label for="src">SOURCE</label><select id="src"><option value="nasa">Space (NASA picture of the day)</option><optgroup label="Unsplash"><option value="unsplash:mountains">Mountains</option><option value="unsplash:ocean">Ocean</option><option value="unsplash:city">City at night</option><option value="unsplash:forest">Forest</option><option value="unsplash:desert">Desert</option><option value="unsplash:minimal">Minimal texture</option><option value="unsplash:running">Running track</option></optgroup></select>
-<p class="note">NASA shows only public-domain pictures. Unsplash photos are free to use and carry a small credit.</p></div>
+<label for="src">SOURCE</label><select id="src"><option value="nasa">Space (NASA)</option><optgroup label="Openverse, CC0"><option value="openverse:mountains">Mountains</option><option value="openverse:ocean">Ocean</option><option value="openverse:city">City at night</option><option value="openverse:forest">Forest</option><option value="openverse:desert">Desert</option><option value="openverse:minimal">Minimal texture</option><option value="openverse:running">Running track</option></optgroup></select>
+<p class="note">Space pictures are NASA's own. The themed ones are CC0 or public domain, found through Openverse, and the credit is drawn on the wallpaper.</p></div>
 <div class="box"><h2>3 &nbsp; ON TOP (OPTIONAL)</h2>
 <label for="left">DAYS LEFT IN</label><select id="left"><option value="">Nothing</option><option value="year" selected>This year</option><option value="month">This month</option><option value="quarter">This quarter</option></select>
 <div class="grid"><div><label for="gname">COUNTDOWN NAME</label><input id="gname" maxlength="28" placeholder="Half Marathon"></div><div><label for="gdate">DATE</label><input id="gdate" type="date"></div></div>
