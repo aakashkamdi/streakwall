@@ -76,7 +76,8 @@ footer{margin-top:40px;color:#5c5c60;font-size:12px}footer span{display:block;ma
 <p>One link that draws a fresh wallpaper every day, changing at midnight India time. Choose what it shows, then point your daily automation at it.</p>
 <div><label for="dm">SHOWS</label><select id="dm"><option value="quotes">Daily quote</option><option value="streak">Streak and goals</option><option value="vision">Vision board</option><option value="rotate">A different one each day</option></select></div>
 <div id="idrow" style="margin-top:10px" hidden><label for="dd">YOUR STREAK ID</label><input id="dd" type="text" placeholder="from your Streakwall link, the part after id=" style="width:100%"><div id="dnote" style="font-size:13px;margin-top:6px;color:#8f8b84"></div></div>
-<div class="grid" style="margin-top:10px"><div><label for="dp">PHONE SIZE</label><select id="dp"></select></div><div><label for="ds">STYLE</label><select id="ds"><option value="mono">Mono</option><option value="earth">Earth</option><option value="mist">Mist</option><option value="blue">Night blue</option></select></div></div>
+<div class="grid" style="margin-top:10px"><div><input id="dfind" placeholder="Find your model or size">
+<label for="dp">PHONE SIZE</label><select id="dp"></select></div><div><label for="ds">STYLE</label><select id="ds"><option value="mono">Mono</option><option value="earth">Earth</option><option value="mist">Mist</option><option value="blue">Night blue</option></select></div></div>
 <div style="margin-top:10px"><label for="dc">QUOTES FROM</label><select id="dc"></select></div>
 <div style="margin-top:10px"><label for="dl">COUNTDOWN (SMALL LINE UNDER THE QUOTE)</label><select id="dl"><option value="">None</option><option value="year">Days left in the year</option><option value="month">Days left in the month</option><option value="year,month">Year and month</option><option value="quarter">Days left in the quarter</option></select></div>
 <div class="link"><code id="du"></code><button class="btn" id="dcp">COPY</button></div>
@@ -92,6 +93,6 @@ footer{margin-top:40px;color:#5c5c60;font-size:12px}footer span{display:block;ma
 <footer>Quotes are short and linked to their source. Everything runs in your browser.<span>Built by Aakash Kamdi</span></footer>
 </main>
 
-<script src="/phones.js"></script>
+<script src="/phones.js"></script><script src="/devices.js"></script>
 <script src="/quotes.js"></script>
 </body></html>

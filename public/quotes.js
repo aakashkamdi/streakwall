@@ -25,12 +25,11 @@ var An;function render(){
  $('#more').hidden=!(r.length>shown||r.more)}
 function chips(){$('#chips').innerHTML=CATS.map(function(c){return '<button class="chip" role="tab" data-k="'+c[0]+'" aria-selected="'+(c[0]===cat)+'">'+c[1]+'</button>'}).join('')}
 /* daily link */
-function dailyUI(){var P=window.PHONES||{},sel=$('#dp'),h='';
- var G=Object.assign({},P);G['Nothing / CMF']=[['CMF Phone 1',1080,2400]];
- var ord=['iPhone','Samsung','Nothing / CMF','Pixel'].concat(Object.keys(G).filter(function(k){return ['iPhone','Samsung','Nothing / CMF','Pixel'].indexOf(k)<0}));
- ord.forEach(function(g){if(!G[g])return;h+='<optgroup label="'+esc(g==='iPhone'?'Apple (iPhone)':g)+'">'+G[g].map(function(p){return '<option value="'+p[1]+'x'+p[2]+'"'+(g==='iPhone'&&p[0]==='15'?' selected':'')+'>'+esc(g==='iPhone'?'iPhone '+p[0]:p[0])+'</option>'}).join('')+'</optgroup>'});
- sel.innerHTML=h;
- $('#dc').innerHTML=CATS.map(function(c){return '<option value="'+c[0]+'">'+(c[0]==='all'?'All quotes':c[1])+'</option>'}).join('');
+function dailyUI(){var sel=$('#dp');
+ sel.innerHTML=(window.DEVICES?DEVICES.options(''):'');
+ if(sel.options.length)sel.selectedIndex=0;
+ $('#dfind').oninput=function(){DEVICES.fill(sel,this.value)};
+$('#dc').innerHTML=CATS.map(function(c){return '<option value="'+c[0]+'">'+(c[0]==='all'?'All quotes':c[1])+'</option>'}).join('');
  function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
  function vb(){try{var S=JSON.parse(ls('sw-vision-v1')),hz=S.horizon||'year',bd=S.boards&&S.boards[hz];if(!bd||!bd.tiles||!bd.tiles.length)return '';var o={p:S.palette,h:hz,l:S.layout,ti:bd.title||'',t:bd.tiles.slice(0,6).map(function(t){return [t.text,t.tone,t.size||'']}),d:S.daily===false?0:1};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){return ''}}
  var sid=ls('sw').split('.')[0];if(sid)$('#dd').value=sid;
