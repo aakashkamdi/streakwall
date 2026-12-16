@@ -30,3 +30,10 @@ test('trained-days grid: only days with km count, streak runs back from today',a
     assert.deepStrictEqual(d.days.sort(),['2026-12-13','2026-12-15','2026-12-16']);
     const s=svg(cleanCfg({fill:'trained',goal:{name:'G',date:'2027-01-31',start:'2026-12-10'}}),d,new Date(now));
     assert.match(s,/STREAK 2 DAYS/);assert.match(s,/3 OF 7 DAYS TRAINED/);}finally{Date.now=real}});
+
+test('photo: NASA pictures with a copyright holder are skipped, other image hosts refused',async()=>{
+  const photo=require('../lib/photo'),real=global.fetch;const img='https://apod.nasa.gov/apod/image/x.jpg';
+  global.fetch=async u=>/apod\?/.test(u)?{status:200,json:async()=>[{media_type:'image',url:img},{media_type:'image',copyright:'Someone',url:'https://apod.nasa.gov/apod/image/c.jpg'},{media_type:'image',url:'https://evil.example/x.jpg'}]}
+    :{ok:true,status:200,headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer};
+  try{await store.del('ph:nasa::'+new Date(Date.now()+19800000).toISOString().slice(0,10));const p=await photo.get({src:'nasa'},1179,2556);
+    assert.match(p.href,/^data:image\/jpeg;base64,/);assert.match(p.credit,/^NASA APOD/);}finally{global.fetch=real}});

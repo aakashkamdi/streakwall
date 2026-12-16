@@ -110,6 +110,8 @@ To deploy, import the repo in Vercel and set these environment variables:
 | --- | --- |
 | `ENC_KEY` | A long random string. It encrypts stored client ids, secrets and refresh tokens. Keep it. |
 | `BLOB_READ_WRITE_TOKEN` | A Vercel Blob private store token (free tier). |
+| `NASA_KEY` | Optional. Free key from api.nasa.gov for the Photo look's space pictures. Without it NASA's shared demo key is used, which is rate limited. |
+| `UNSPLASH_KEY` | Optional. Free Access Key from unsplash.com/developers for the Photo look's themed photos. Without it the Unsplash themes fall back to a dark background. |
 | `BASE_URL` | Optional. Set it if your origin is not the default. |
 
 Strava, WHOOP and Oura use **your own** developer app keys, entered in the builder. Nothing is shared with anyone else. Strava allows one API app per athlete.
