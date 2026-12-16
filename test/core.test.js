@@ -23,3 +23,10 @@ test('hand-logged km: Sunday counts as last week, Monday as this week (IST)',asy
 test('cleanCfg clamps a huge phone size and unknown looks',()=>{
   const c=cleanCfg({phone:'9999x9999',look:'nope'});const [w,h]=c.phone.split('x').map(Number);
   assert.ok(w*h<=12e6&&w<=4000&&h<=6000);assert.strictEqual(c.look,'grid');});
+
+test('trained-days grid: only days with km count, streak runs back from today',async()=>{
+  const {svg}=require('../lib/render');const now=Date.parse('2026-12-16T06:00:00Z');const real=Date.now;Date.now=()=>now;
+  try{const d=await getData({id:'S',cfg:{integ:{manual:true},cards:[]},sec:'',log:{'2026-12-16':{run:3},'2026-12-15':{ride:20},'2026-12-14':{run:0},'2026-12-13':{swim:1}}});
+    assert.deepStrictEqual(d.days.sort(),['2026-12-13','2026-12-15','2026-12-16']);
+    const s=svg(cleanCfg({fill:'trained',goal:{name:'G',date:'2027-01-31',start:'2026-12-10'}}),d,new Date(now));
+    assert.match(s,/STREAK 2 DAYS/);assert.match(s,/3 OF 7 DAYS TRAINED/);}finally{Date.now=real}});

@@ -14,6 +14,8 @@ module.exports=async(req,res)=>{const p=q(req);
   // opt-in: cards that need an integration the user has not turned on are not drawn and load nothing
   cfg.cards=cfg.cards.filter(c=>!NEEDS[c.t]||(cfg.integ&&(cfg.integ[NEEDS[c.t]]||(NEEDS[c.t]==='strava'&&(cfg.integ.manual||cfg.integ.intervals)))));
   d.env=await envf(cfg.cards,!!sample).catch(()=>({}));if(!d.oura&&p.get('cfg'))d.oura={score:81,secs:27720};
+  // preview only: sample training days (most days, a few missed) so the trained-days grid can be seen before connecting
+  if(p.get('cfg')&&!d.days){const t0=Date.now()+19800000;d.days=[];for(let i=0;i<400;i++)if(i%5!==3)d.days.push(new Date(t0-i*864e5).toISOString().slice(0,10));}
   res.setHeader('content-type','image/png');res.setHeader('cache-control',(!p.get('cfg')&&!p.get('sample'))?'no-store':'public, s-maxage=900');res.setHeader('x-robots-tag','noindex');
   const buf=png(cfg,d,undefined,p.get('guide')==='1'&&!!p.get('cfg'));
   res.setHeader('x-dropped-cards',encodeURIComponent(((require('../lib/render').lastDropped)||[]).join('|')));
