@@ -98,7 +98,7 @@ Found a security problem? Please contact the repository owner privately instead 
 You need a recent Node.js (the Vercel default works) and a free Vercel account (Hobby plan).
 
 ```sh
-git clone https://github.com/verdalio/streakwall.git
+git clone https://github.com/aakashkamdi/streakwall.git
 cd streakwall
 npm ci
 node serve.js     # local dev, file store in /tmp
