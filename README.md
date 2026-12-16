@@ -18,7 +18,7 @@
 
 **Your goal, on your lock screen. Every day.**
 
-Streakwall is a free wallpaper that updates itself each morning. It draws a countdown, a streak grid and only the stats you choose, then your phone sets it as the lock screen. No account, no email, no ads. Works on iPhone (Shortcuts) and Android (MacroDroid or Tasker).
+Streakwall is a wallpaper that updates itself each morning. It draws a countdown, a streak grid and only the stats you choose, then your phone sets it as the lock screen. No account, no email, no ads. Works on iPhone (Shortcuts) and Android (MacroDroid or Tasker).
 
 It is a small project: a few static pages, eight Node serverless functions on Vercel Hobby, and an SVG-to-PNG renderer.
 
