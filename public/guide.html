@@ -37,12 +37,14 @@ h3{font:800 34px/1 'Inter';text-transform:uppercase;margin:0 0 20px}
 
 .h2l{font:400 12px 'Inter';letter-spacing:.2em;color:var(--m);margin:56px 0 4px;border-top:1px solid var(--l);padding-top:16px}h2.h2t{font:800 34px/1 'Inter';text-transform:uppercase;margin:0 0 20px;border:0;padding:0;letter-spacing:0;color:#f1efeb}h2.h2t:first-of-type{margin-top:0}@media(max-width:700px){h2.h2t{font-size:30px}.h2l{margin-top:44px}}
 @page{size:A4;margin:12mm 10mm}@media print{.nopr{display:none!important}html,body{background:#0a0a0a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}header,nav,.btn{display:none!important}main{max-width:none;padding:0}h1{font-size:64px}.h2l{margin-top:28px;break-after:avoid}#phone,#android,#strava,#oura,#help{break-before:page;margin-top:0}.step,.tip,.gl{break-inside:avoid}.step{padding:16px 0}h3,h2.h2t{break-after:avoid}}
-footer a.by{color:var(--m);text-decoration:none}footer a.by:hover{text-decoration:underline}</style></head><body>
+footer a.by{color:var(--m);text-decoration:none}footer a.by:hover{text-decoration:underline}.qs{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 0}.qb{flex:1 1 160px;text-align:center;background:var(--g);color:#0a0a0a;text-decoration:none;font-weight:700;padding:14px 16px;min-height:48px;letter-spacing:.04em}
+.opt{border-top:1px solid var(--l);margin:0}.opt summary{list-style:none;cursor:pointer;padding:18px 0;position:relative}.opt summary::-webkit-details-marker{display:none}.opt summary:after{content:"+";position:absolute;right:0;top:22px;color:var(--g);font-size:22px}.opt[open] summary:after{content:"\2013"}.opt summary .h2l{display:block;margin:0 0 6px;border:0;padding:0}.opt summary .h2t{margin:0;padding-right:28px;font-size:22px;line-height:1.2}.opt summary .h2l{font-size:11px}
+</style></head><body>
 <header><a href="/">&larr; STREAKWALL</a><span>SETUP GUIDE</span></header>
 <main>
 <h1>Setup<i>Three parts. About five minutes. Once.</i></h1><p class="nopr" style="margin:8px 0 0;font-size:13px"><a href="/streakwall-guide.pdf" style="color:#8a8a8a">Prefer a PDF? Open the PDF version</a></p>
 <p class="sub">Make your link, put it on your phone, and your lock screen updates itself every morning. Connecting Strava, WHOOP, Garmin or COROS is optional and can wait.</p>
-<nav aria-label="Sections"><a href="#link">0 &nbsp; Your link</a><a href="#phone">1 &nbsp; iPhone</a><a href="#android">1b &nbsp; Android</a><a href="#t75">75 Hard</a><a href="#strava">2a &nbsp; Strava</a><a href="#whoop">2b &nbsp; WHOOP</a><a href="#watch">2c &nbsp; Garmin</a><a href="#coros">2d &nbsp; COROS</a><a href="#oura">2e &nbsp; Oura</a><a href="#wx">Weather</a><a href="#help">Troubleshooting</a><a href="#icu">2f &nbsp; intervals.icu</a></nav>
+<div class="qs"><a class="qb" href="#phone">iPhone setup</a><a class="qb" href="#android">Android setup</a></div><nav aria-label="Sections"><a href="#link">0 &nbsp; Your link</a><a href="#phone">1 &nbsp; iPhone</a><a href="#android">1b &nbsp; Android</a><a href="#t75">75 Hard</a><a href="#strava">2a &nbsp; Strava</a><a href="#whoop">2b &nbsp; WHOOP</a><a href="#watch">2c &nbsp; Garmin</a><a href="#coros">2d &nbsp; COROS</a><a href="#oura">2e &nbsp; Oura</a><a href="#wx">Weather</a><a href="#help">Troubleshooting</a><a href="#icu">2f &nbsp; intervals.icu</a></nav>
 
 <div class="gl"><div><b>1</b><span>Make your link</span><i>Pick a size, build your wallpaper, save.</i></div><div><b>2</b><span>Set it once</span><i>iPhone: a Shortcut. Android: MacroDroid.</i></div><div><b>3</b><span>Forget it</span><i>It refreshes by itself every day.</i></div></div>
 <p class="h2l" id="link">PART 0</p><h2 class="h2t">Get your link</h2>
@@ -58,37 +60,46 @@ footer a.by{color:var(--m);text-decoration:none}footer a.by:hover{text-decoratio
 <div class="tip">Android has no built-in Shortcuts app, so you use a free app called MacroDroid. One macro, four steps, about three minutes. Some screens change a little between phones and MacroDroid versions. Look for the same words.</div>
 <div class="copy"><code id="wl2">https://your-site/wallpaper.png?id=YOUR_ID</code><button class="btn" data-copy="wl2">Copy</button></div>
 <div id="pa"></div>
-<p class="h2l" id="t75">TEMPLATE</p><h2 class="h2t">75 Hard</h2>
+<p class="h2l">EXTRAS</p><h2 class="h2t">Only if you use them</h2><p class="sub">Templates, watch and app connections, weather. Tap one to open it.</p>
+<details class="opt" id="t75"><summary><span class="h2l">TEMPLATE</span><h2 class="h2t">75 Hard</h2></summary>
 <div class="step" style="grid-template-columns:44px 1fr"><div class="n">1</div><div><p>On the setup page, tap <b>75 Hard</b> under Templates. It fills the 75-day grid and your daily rules as stickers. Edit the rules to match yours.</p><p>The 75 days always start on a <b>Monday</b>. If your start date is not a Monday, the days before the next Monday show on the wallpaper as <b>Prep, starts Mon 7 Dec</b> (a preparation week). The grid, "Day 1 of 75" and the end date begin on that Monday. The setup page shows your Day 1 and Day 75 dates as you type.</p></div></div>
-<p class="h2l" id="strava">PART 2A</p><h2 class="h2t">Connect Strava</h2>
+</details>
+<details class="opt" id="strava"><summary><span class="h2l">PART 2A</span><h2 class="h2t">Connect Strava</h2></summary>
 <p class="sub">Lets your run goal, weekly plan and distance cards use your real kilometres: run, walk and hike, rides (not e-bikes) and swims. You make your own Strava app, so nothing is shared with anyone. Strava's documentation says a Strava subscription is required to create an API app.</p>
 <div id="p2"></div>
 <p class="tip">Ride and swim cards use the same Strava connection. Pick Ride or Swim on a distance card. Strength, stretching, sleep and brick sessions are not tracked: you keep them on your own to do list as daily rules. The quote card shows a different sourced quote, with the speaker named, each time your wallpaper refreshes. Pick a tone and a sport on the card. If a wallpaper has more cards than fit, the editor lists the cards that will not show.</p>
 <p class="tip">Every integration (Strava, WHOOP, Garmin, COROS, Oura, weather, sun times, race calendar) is off until you switch it on in step 03 of the setup page. Switch it off to pause it, or disconnect to remove your keys.</p>
 
-<p class="h2l" id="whoop">PART 2B</p><h2 class="h2t">Connect WHOOP</h2>
+</details>
+<details class="opt" id="whoop"><summary><span class="h2l">PART 2B</span><h2 class="h2t">Connect WHOOP</h2></summary>
 <p class="sub">Shows recovery, sleep and strain on the wallpaper.</p>
 <div id="p3"></div>
 
-<p class="h2l" id="watch">PART 2C</p><h2 class="h2t">Connect Garmin (your own key)</h2>
+</details>
+<details class="opt" id="watch"><summary><span class="h2l">PART 2C</span><h2 class="h2t">Connect Garmin (your own key)</h2></summary>
 <p class="sub">Shows Body Battery, last night's sleep score and steps. Garmin gives each person a personal API key for their own data, so you make yours and paste it in. No app to create. Not tested yet against a real Garmin account.</p>
 <div id="p7"></div>
 <div class="tip">Distance, runs and weekly mileage still come through Strava. In the Garmin Connect app, open Settings, find the Strava connection and link it, then follow Part 2A. If WHOOP or COROS is also switched on, their recovery numbers are shown instead of Body Battery.</div>
 
-<p class="h2l" id="coros">PART 2D</p><h2 class="h2t">Connect COROS</h2>
+</details>
+<details class="opt" id="coros"><summary><span class="h2l">PART 2D</span><h2 class="h2t">Connect COROS</h2></summary>
 <p class="sub">Shows recovery level and last night's sleep score. There are no keys to paste, you just sign in to COROS.</p>
 <div id="p8"></div>
 
-<p class="h2l" id="icu">PART 2F</p><h2 class="h2t">Connect intervals.icu (any watch)</h2>
+</details>
+<details class="opt" id="icu"><summary><span class="h2l">PART 2F</span><h2 class="h2t">Connect intervals.icu (any watch)</h2></summary>
 <p class="sub">A free route for most watches: Garmin, Polar, Coros, Suunto, Wahoo and more sync into intervals.icu, and Streakwall reads it from there. Shows your kilometres, recovery and sleep when your watch sends them. Tested with a live intervals.icu account. Syncing a watch into intervals.icu has not been tried here yet.</p>
 <div id="p9"></div>
 <div class="tip">Strava activities do not come through intervals.icu. If you use Strava, connect Strava in Part 2A.</div>
-<p class="h2l" id="oura">PART 2E</p><h2 class="h2t">Connect Oura (sleep)</h2>
+</details>
+<details class="opt" id="oura"><summary><span class="h2l">PART 2E</span><h2 class="h2t">Connect Oura (sleep)</h2></summary>
 <p class="sub">Shows last night's sleep time and sleep score. You need an Oura ring. You make your own Oura app, same as Strava and WHOOP.</p>
 <div id="p6"></div>
 <div class="tip">Fitbit is not offered. Google turned off the old Fitbit Web API on 2 November 2026 and its replacement needs a Google review for restricted data, which a personal wallpaper app cannot get.</div>
-<p class="h2l" id="wx">CARDS</p><h2 class="h2t">Weather, AQI, sunrise and sunset</h2>
+</details>
+<details class="opt" id="wx"><summary><span class="h2l">CARDS</span><h2 class="h2t">Weather, AQI, sunrise and sunset</h2></summary>
 <div id="p5"></div>
+</details>
 <p class="h2l" id="help">TROUBLESHOOTING</p><h2 class="h2t">If something goes wrong</h2>
 <div class="step" style="grid-template-columns:1fr"><div>
 <p><b>First check, always: open your wallpaper link in a browser.</b> Paste your link into Safari or Chrome. If it shows today's image (the right number of boxes, fresh numbers and a new quote on each reload), the site is fine and the problem is on your phone. If it shows an error, the problem is on the site side. Note what it says and report it.</p>
@@ -178,4 +189,6 @@ S(3,'<p>Open step 03 <b>Integrations</b> on the <a href="/" style="color:var(--g
 for(const [k,v] of [['c2',location.host],['c3',location.origin+'/api/callback'],['co2',location.origin+'/api/callback']])$(k).textContent=v;
 if(id){$('wl2').textContent=location.origin+'/wallpaper.png?id='+id;}
 for(const el of document.querySelectorAll('.web .in.h')){el.innerHTML=el.innerHTML.replace('your-site/api/callback',location.origin+'/api/callback').replace('your-site',location.host)}
+
+const openHash=()=>{const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)),d=t&&t.closest('details');if(d){d.open=true;t.scrollIntoView()}};addEventListener('hashchange',openHash);openHash();addEventListener('beforeprint',()=>document.querySelectorAll('details.opt').forEach(d=>d.open=true));
 </script></body></html>
