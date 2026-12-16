@@ -37,3 +37,9 @@ test('photo: NASA pictures with a copyright holder are skipped, other image host
     :{ok:true,status:200,headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer};
   try{await store.del('ph:nasa::'+new Date(Date.now()+19800000).toISOString().slice(0,10));const p=await photo.get({src:'nasa'},1179,2556);
     assert.match(p.href,/^data:image\/jpeg;base64,/);assert.match(p.credit,/^NASA APOD/);}finally{global.fetch=real}});
+
+test('photo: a failed pick is not retried straight away',async()=>{
+  const photo=require('../lib/photo'),real=global.fetch;let calls=0;global.fetch=async()=>{calls++;throw new Error('down')};
+  try{await store.del('ph:unsplash:ocean:'+new Date(Date.now()+19800000).toISOString().slice(0,10));process.env.UNSPLASH_KEY='k';
+    await assert.rejects(photo.get({src:'unsplash',theme:'ocean'},1179,2556));await assert.rejects(photo.get({src:'unsplash',theme:'ocean'},1179,2556));
+    assert.strictEqual(calls,1);}finally{global.fetch=real;delete process.env.UNSPLASH_KEY}});
