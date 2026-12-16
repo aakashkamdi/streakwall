@@ -188,6 +188,10 @@
   {
    "source": "/quotes",
    "destination": "/quotes.html"
+  },
+  {
+   "source": "/photos",
+   "destination": "/photos.html"
   }
  ]
 }
