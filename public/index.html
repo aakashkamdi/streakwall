@@ -32,7 +32,9 @@ ol.st{list-style:none;counter-reset:s;padding:0;margin:0 0 16px}ol.st li{counter
 .sw{position:relative;flex:none;width:52px;height:30px;margin:0;cursor:pointer}.sw input{position:absolute;inset:-7px -4px;opacity:0;width:auto;height:auto;min-height:0;margin:0;cursor:pointer}.sw i{position:absolute;inset:0;border:1px solid #444;border-radius:30px;background:#161616;transition:.15s}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--m);transition:.15s}.sw input:checked+i{background:var(--g);border-color:var(--g)}.sw input:checked+i:after{left:25px;background:#0a0a0a}.sw input:focus-visible+i{outline:2px solid var(--g);outline-offset:2px}
 .igb{display:none;margin-top:12px;border-top:1px solid var(--l);padding-top:10px}.ig.on .igb{display:block}.ig details{margin:8px 0}
 .ibtns,.adds{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ibtns .btn,.adds .btn{margin:0}.tag{color:var(--r);font-size:11px;letter-spacing:.1em;margin-left:8px}
-@media(max-width:560px){header{flex-direction:column;gap:4px;padding-top:20px}.ph{max-width:170px!important}h1{margin-top:8px}body{font-size:16px}input,select{font-size:16px}.item{grid-template-columns:24px 1fr 24px}.item input[type=date]{grid-column:2/3}.btn.sm{padding:11px 12px}.copy code{font-size:12px}}
+@media(max-width:560px){header{flex-direction:column;gap:4px;padding-top:20px}.ph{max-width:170px!important}
+.ph.tab{max-width:300px!important}
+.ph.land{max-width:440px!important}h1{margin-top:8px}body{font-size:16px}input,select{font-size:16px}.item{grid-template-columns:24px 1fr 24px}.item input[type=date]{grid-column:2/3}.btn.sm{padding:11px 12px}.copy code{font-size:12px}}
 .stp{cursor:pointer;display:flex;justify-content:space-between;margin:18px 0 0}.stp:after{content:attr(data-sum) "  +";color:var(--g)}.stp.open:after{content:"–"}.stp+div{padding-top:6px}
 .sub{font-size:14px}
 
@@ -92,8 +94,7 @@ h2{margin:30px 0 10px}#build{margin-top:28px;padding-top:28px}.priv{margin-top:2
 <details class="more"><summary>Challenge length instead of a date</summary><label>CHALLENGE LENGTH IN DAYS (REPLACES GOAL DATE)</label><input id="gdays" type="number" min="0" max="365" placeholder="e.g. 75" value=""></details>
 <p class="note" id="snote" style="margin:6px 0 0"></p>
 <label>YOUR PHONE</label>
-<input id="msearch" placeholder="Find your model or a size, e.g. iPhone 15 or 2340x1080">
-<div class="row"><select id="model" aria-label="Model"></select></div>
+<div class="row"><select id="brand" aria-label="Brand"></select><select id="model" aria-label="Model"></select></div>
 <div class="row" id="custom" style="display:none;margin-top:8px"><input id="cw" aria-label="Screen width in pixels" type="number" inputmode="numeric" min="300" max="4000" placeholder="Width px, e.g. 1080"><input id="ch" aria-label="Screen height in pixels" type="number" inputmode="numeric" min="600" max="6000" placeholder="Height px, e.g. 2400"></div>
 <input id="phone" type="hidden" value="1179x2556"><div class="stat" id="pinfo" style="margin-top:6px"></div>
 <label>LOOK</label><select id="look"><option value="grid">Day grid, green</option><option value="count">Big countdown, red</option><option value="photo">Photo, new picture daily</option><option value="volt">Volt, sporty</option><option value="editorial">Editorial, magazine</option><option value="track">Track, running lanes</option><option value="quiet">Quiet, serif</option><option value="line">Line</option><option value="minimal">Minimal, big number</option><option value="dots">Dots, one per day</option><option value="ring">Progress ring</option><option value="board">Signboard, green and red</option><option value="stride">Stride, red</option></select><div id="photobox" style="display:none"><label>PHOTO</label><select id="photosrc"><option value="nasa">Space (NASA)</option><option value="random:random">Random (any source, any theme)</option><optgroup label="Openverse, CC0"><option value="openverse:random">Random theme</option><option value="openverse:mountains">Mountains</option><option value="openverse:ocean">Ocean</option><option value="openverse:city">City at night</option><option value="openverse:forest">Forest</option><option value="openverse:desert">Desert</option><option value="openverse:minimal">Minimal texture</option><option value="openverse:running">Running track</option></optgroup><optgroup label="The Met, CC0"><option value="met:random">Random theme</option><option value="met:mountains">Mountains</option><option value="met:ocean">Ocean</option><option value="met:city">City at night</option><option value="met:forest">Forest</option><option value="met:desert">Desert</option><option value="met:minimal">Minimal texture</option><option value="met:running">Running track</option></optgroup><optgroup label="Art Institute, CC0"><option value="artic:random">Random theme</option><option value="artic:mountains">Mountains</option><option value="artic:ocean">Ocean</option><option value="artic:city">City at night</option><option value="artic:forest">Forest</option><option value="artic:desert">Desert</option><option value="artic:minimal">Minimal texture</option><option value="artic:running">Running track</option></optgroup></select><p class="note" style="margin:6px 0 0">A new picture every morning, sized for your screen, with a small credit. Your cards, quotes and km sit on top.</p></div><details class="more" style="margin-top:14px"><summary>More style options (accent, grid, final week)</summary><label>FILL LEFTOVER SPACE</label><select id="filler"><option value="">Leave it blank</option><option value="quote">A small quote</option><option value="bar">A thin progress bar</option></select><label>DAY GRID LAYOUT</label><select id="gridlay"><option value="smart">Smart: even rows, last row centred</option><option value="centre">Centre a short last row</option><option value="left">Plain, left aligned</option></select><label>DAY GRID FILL</label><select id="fill"><option value="">Every day that has passed</option><option value="trained">Only days I trained (Strava, intervals.icu or km log)</option></select><label>FINAL WEEK</label><select id="finalweek"><option value="">Normal</option><option value="1">Highlight the last 7 days before the goal</option></select><label>ACCENT COLOUR</label><select id="accent"><option value="">Default for the look</option><option value="green">Green</option><option value="red">Red</option><option value="blue">Blue</option><option value="amber">Amber</option><option value="violet">Violet</option></select><p class="note" style="margin:6px 0 0">Accent applies to the Day grid, Big countdown, Minimal and Dots looks.</p></details>
@@ -285,15 +286,23 @@ function show(r,silent){$('rcno').style.display=r.rc===false?'block':'none';if(r
  if(silent){prev();return}
  $('pv').src='/api/wallpaper?id='+state.id+'&t='+Date.now();$('res').scrollIntoView({behavior:'smooth'});}
 
-// phone picker: the one shared device list, searchable
-function setPhone(r){$('phone').value=r;$('pinfo').textContent='Wallpaper size: '+r.replace('x',' \u00d7 ')+' px'+(window.PH_CUSTOM?' (your own size)':'');prev()}
+// phone picker: brand first, then the merged sizes inside it
+$('brand').innerHTML=DEVICES.brands().map(b=>`<option>${b}</option>`).join('');
+function setPhone(r){$('phone').value=r;$('pinfo').textContent='Wallpaper size: '+r.replace('x',' \u00d7 ')+' px'+(window.PH_CUSTOM?' (your own size)':'');frame(r);prev()}
 function pickModel(){const v=$('model').value;if(v==='custom'){$('custom').style.display='';window.PH_CUSTOM=1;customSize()}else{$('custom').style.display='none';window.PH_CUSTOM=0;if(v)setPhone(v)}}
-function renderModels(){const v=DEVICES.fill($('model'),$('msearch').value);
- if($('model').options.length)$('model').insertAdjacentHTML('beforeend','<option value="custom">Other size, type it below</option>');
- if(v)pickModel()}
+function pickBrand(){$('custom').style.display='none';window.PH_CUSTOM=0;const v=DEVICES.fillBrand($('model'),$('brand').value);
+ $('model').insertAdjacentHTML('beforeend','<option value="custom">Other size, type it below</option>');
+ if(v)setPhone(v)}
 function customSize(){const w=Math.round(+$('cw').value),h=Math.round(+$('ch').value);if(w>=300&&w<=4000&&h>=600&&h<=6000&&h>w&&w*h<=12e6)setPhone(w+'x'+h);else $('pinfo').textContent='Enter your screen width and height in pixels (see your phone spec sheet). Up to 12 megapixels.'}
-$('msearch').oninput=renderModels;$('model').onchange=pickModel;$('cw').oninput=$('ch').oninput=()=>{window.PH_CUSTOM=1;customSize()};
-function restorePhone(res,dev){if(DEVICES.find(res)){$('model').value=res;$('custom').style.display='none';setPhone(res);return}
+$('brand').onchange=pickBrand;$('model').onchange=pickModel;$('cw').oninput=$('ch').oninput=()=>{window.PH_CUSTOM=1;customSize()};
+// the preview takes the shape of the screen that was picked
+function frame(r){const [w,h]=String(r||'').split('x').map(Number),img=$('pv');if(!img||!w||!h)return;
+ const ph=img.parentNode,wide=w>h,tab=Math.min(w,h)/Math.max(w,h)>=0.6;
+ img.style.aspectRatio=w+'/'+h;img.style.borderRadius=tab?'20px':'30px';
+ ph.classList.toggle('land',wide);ph.classList.toggle('tab',tab&&!wide);}
+function restorePhone(res,dev){if(DEVICES.find(res)){const e=DEVICES.find(res);$('brand').value=e.brand;DEVICES.fillBrand($('model'),e.brand);
+ $('model').insertAdjacentHTML('beforeend','<option value="custom">Other size, type it below</option>');
+ $('model').value=res;$('custom').style.display='none';setPhone(res);return}
  const[w,h]=res.split('x');$('cw').value=w;$('ch').value=h;$('custom').style.display='';window.PH_CUSTOM=1;setPhone(res)}
 // progressive steps: each numbered section is a collapsible step, only the first is open
 const steps=[];function openStep(i,on){steps.forEach((x,j)=>{const o=j===i?on:(on?false:x.h.classList.contains('open'));x.h.classList.toggle('open',o);x.b.style.display=o?'':'none'});if(on)steps[i].h.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -308,7 +317,7 @@ async function load(){let h=location.hash.slice(1);if(!h){try{h=localStorage.get
 linkLabels(document);$('pv').onerror=()=>{$('pverr').textContent='Preview could not load. Check your connection, or wait a minute and change any field.'};$('pv').onload=()=>{$('pverr').textContent=''};
 // phones: the preview sits below the form, so offer a jump to it while editing
 if('IntersectionObserver' in window){let inB=false,inP=false;const j=$('pvj'),u=()=>j.classList.toggle('on',inB&&!inP);new IntersectionObserver(e=>{inB=e[0].isIntersecting;u()}).observe($('build'));new IntersectionObserver(e=>{inP=e[0].isIntersecting;u()}).observe(document.querySelector('.ph'));j.onclick=()=>document.querySelector('.ph').scrollIntoView({behavior:'smooth',block:'center'})}
-renderModels();restorePhone('1179x2556','iPhone 16');initSteps();load().then(()=>{const p=new URLSearchParams(location.search).get('preset');if(p&&!state.id&&TEMPLATES.some(x=>x.id==='a-'+p)){applyTpl('a-'+p);advOpts(p);openStep(0,true);document.getElementById('build').scrollIntoView()}});$('make').onclick=e=>{e.preventDefault();openStep(0,true);document.getElementById('build').scrollIntoView();setTimeout(()=>$('gname').focus({preventScroll:true}),400)};
+pickBrand();restorePhone('1179x2556','iPhone 16');initSteps();load().then(()=>{const p=new URLSearchParams(location.search).get('preset');if(p&&!state.id&&TEMPLATES.some(x=>x.id==='a-'+p)){applyTpl('a-'+p);advOpts(p);openStep(0,true);document.getElementById('build').scrollIntoView()}});$('make').onclick=e=>{e.preventDefault();openStep(0,true);document.getElementById('build').scrollIntoView();setTimeout(()=>$('gname').focus({preventScroll:true}),400)};
 ;document.addEventListener('click',function(e){if(e.target.closest('[data-tpl],#moregoals')||true){setTimeout(function(){var g=document.getElementById('gdays'),d=g&&g.closest('details');if(d&&g.value&&+g.value>0)d.open=true},50)}});
 
 ;(function(){var lgFor='';function td(){return new Date(Date.now()+19800000).toISOString().slice(0,10)}

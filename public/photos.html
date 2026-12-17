@@ -31,7 +31,7 @@ select:focus,input:focus{outline:none;border-color:var(--g)}
 <h1>Photos</h1>
 <p class="sub">A new photo on your lock screen every morning, sized for your screen, with today's quote and your countdown on top. Nothing to save, no account.</p>
 <div class="box"><h2>1 &nbsp; YOUR SCREEN</h2>
-<label for="msearch">FIND YOUR MODEL</label><input id="msearch" placeholder="Type a model or a size, e.g. iPhone 15 or 2340x1080"><label for="model">MODEL</label><select id="model"></select></div>
+<div class="grid"><div><label for="brand">DEVICE</label><select id="brand"></select></div><div><label for="model">MODEL</label><select id="model"></select></div></div></div>
 <div class="box"><h2>2 &nbsp; THE PHOTO</h2>
 <label for="src">SOURCE</label><select id="src"><option value="nasa">Space (NASA)</option><option value="random:random">Random (any source, any theme)</option><optgroup label="Openverse, CC0"><option value="openverse:random">Random theme</option><option value="openverse:mountains">Mountains</option><option value="openverse:ocean">Ocean</option><option value="openverse:city">City at night</option><option value="openverse:forest">Forest</option><option value="openverse:desert">Desert</option><option value="openverse:minimal">Minimal texture</option><option value="openverse:running">Running track</option></optgroup><optgroup label="The Met, CC0"><option value="met:random">Random theme</option><option value="met:mountains">Mountains</option><option value="met:ocean">Ocean</option><option value="met:city">City at night</option><option value="met:forest">Forest</option><option value="met:desert">Desert</option><option value="met:minimal">Minimal texture</option><option value="met:running">Running track</option></optgroup><optgroup label="Art Institute, CC0"><option value="artic:random">Random theme</option><option value="artic:mountains">Mountains</option><option value="artic:ocean">Ocean</option><option value="artic:city">City at night</option><option value="artic:forest">Forest</option><option value="artic:desert">Desert</option><option value="artic:minimal">Minimal texture</option><option value="artic:running">Running track</option></optgroup></select>
 <p class="note">Space pictures are NASA's own. The rest are CC0 or public domain, from Openverse, The Met or the Art Institute of Chicago, and the credit is drawn on the wallpaper.</p></div>
@@ -47,14 +47,18 @@ select:focus,input:focus{outline:none;border-color:var(--g)}
 <script src="/phones.js"></script><script src="/devices.js"></script>
 <script>
 const $=i=>document.getElementById(i);
-function render(){const v=DEVICES.fill($('model'),$('msearch').value);if(v)upd();}
-$('msearch').oninput=render;
+$('brand').innerHTML=DEVICES.brands().map(b=>`<option>${b}</option>`).join('');
+function render(){const v=DEVICES.fillBrand($('model'),$('brand').value);if(v){frame(v);upd()}}
+$('brand').onchange=render;
 function url(){const [src,theme]=$('src').value.split(':'),q=new URLSearchParams({mode:'photo',src,phone:$('model').value});if(theme)q.set('theme',theme);
   if($('quote').value==='0')q.set('quote','0');
   if($('left').value)q.set('left',$('left').value);const n=$('gname').value.trim(),d=$('gdate').value;if(n&&d)q.append('goal',n+':'+d);
   return location.origin+'/wallpaper.png?'+q.toString();}
+function frame(r){const [w,h]=String(r||'').split('x').map(Number),img=$('pv');if(!w||!h)return;
+ const wide=w>h,tab=Math.min(w,h)/Math.max(w,h)>=0.6;
+ img.style.aspectRatio=w+'/'+h;img.style.width=wide?'300px':(tab?'172px':'150px');img.style.borderRadius=tab?'20px':'18px';}
 let t;function upd(){const u=url();$('url').textContent=u;clearTimeout(t);t=setTimeout(()=>{$('pv').src=u},300);}
-$('model').onchange=()=>upd();document.addEventListener('input',upd);
+$('model').onchange=()=>{frame($('model').value);upd()};document.addEventListener('input',upd);
 $('copy').onclick=()=>{const b=$('copy'),done=x=>{b.textContent=x;setTimeout(()=>b.textContent='Copy',1500)};(navigator.clipboard?navigator.clipboard.writeText($('url').textContent):Promise.reject()).then(()=>done('Copied'),()=>done('Select it'))};
 render();upd();
 </script></body></html>

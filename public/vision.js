@@ -154,8 +154,7 @@ function init(){
  if(!$('vision'))return;load();
  var th=$('vb-theme');Object.keys(PACK).forEach(function(k){th.append(el('option',{value:k},k))});
  LAY.forEach(function(k){$('vb-lay').append(el('option',{value:k},k))});
- var ph=$('vb-phone');ph.innerHTML=(window.DEVICES?DEVICES.options(''):'');
- if($('vb-find'))$('vb-find').oninput=function(){DEVICES.fill(ph,this.value);prev()};
+ var ph=$('vb-phone');ph.innerHTML=(window.DEVICES?DEVICES.optionsAll():'');
  Object.keys(PAL).forEach(function(k){$('vb-p-'+k).onclick=function(){S.palette=k;save();render()}});
  HZ.forEach(function(h){$('vb-h-'+h[0]).onclick=function(){S.horizon=h[0];save();render()}});
  $('vb-daily').onchange=function(){S.daily=this.checked;save();render()};
