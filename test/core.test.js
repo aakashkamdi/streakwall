@@ -35,14 +35,14 @@ test('photo: NASA pictures come from the image library, and other hosts are refu
   const photo=require('../lib/photo'),real=global.fetch,img='https://images-assets.nasa.gov/image/PIA1/PIA1~orig.jpg';
   global.fetch=async u=>/\/search\?/.test(u)?{status:200,json:async()=>({collection:{items:[{href:'https://images-api.nasa.gov/asset/PIA1',data:[{title:'A nebula'}]}]}})}
     :/\/asset\/PIA1$/.test(u)?{ok:true,status:200,json:async()=>[img,'https://images-assets.nasa.gov/image/PIA1/metadata.json']}
-    :{ok:true,status:200,headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer};
+    :{ok:true,status:200,url:String(u),headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer};
   try{await store.del('ph:nasa::'+new Date(Date.now()+19800000).toISOString().slice(0,10));const p=await photo.get({src:'nasa'},1179,2556);
     assert.match(p.href,/^data:image\/jpeg;base64,/);assert.match(p.credit,/^NASA/);}finally{global.fetch=real}});
 
 test('photo: Openverse pictures on an unknown host are refused',async()=>{
   const photo=require('../lib/photo'),real=global.fetch,img='https://upload.wikimedia.org/wikipedia/commons/x.jpg';
   global.fetch=async u=>/api\.openverse\.org\/v1\/images/.test(u)?{status:200,json:async()=>({results:[{url:'https://evil.example/x.jpg',width:2000,height:3000},{url:img,width:2000,height:3000,creator:'A Person',license:'cc0'}]})}
-    :{ok:true,status:200,headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer};
+    :{ok:true,status:200,url:String(u),headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer};
   try{await store.del('ph:openverse:forest:'+new Date(Date.now()+19800000).toISOString().slice(0,10));const p=await photo.get({src:'openverse',theme:'forest'},1179,2556);
     assert.match(p.href,/^data:image\/jpeg;base64,/);assert.match(p.credit,/Openverse/);}finally{global.fetch=real}});
 
@@ -51,3 +51,11 @@ test('photo: a failed pick is not retried straight away',async()=>{
   try{await store.del('ph:openverse:ocean:'+new Date(Date.now()+19800000).toISOString().slice(0,10));
     await assert.rejects(photo.get({src:'openverse',theme:'ocean'},1179,2556));await assert.rejects(photo.get({src:'openverse',theme:'ocean'},1179,2556));
     assert.strictEqual(calls,1);}finally{global.fetch=real}});
+
+test('photo: an allowed image host that redirects elsewhere is refused',async()=>{
+  const photo=require('../lib/photo'),real=global.fetch,img='https://images-assets.nasa.gov/image/PIA2/PIA2~orig.jpg';
+  global.fetch=async u=>/\/search\?/.test(u)?{status:200,json:async()=>({collection:{items:[{href:'https://images-api.nasa.gov/asset/PIA2',data:[{title:'x'}]}]}})}
+    :/\/asset\/PIA2$/.test(u)?{ok:true,status:200,json:async()=>[img]}
+    :{ok:true,status:200,url:'http://169.254.169.254/latest/meta-data',headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1]).buffer};
+  try{await store.del('ph:nasa::'+new Date(Date.now()+19800000).toISOString().slice(0,10));await store.del('phf:ph:nasa::'+new Date(Date.now()+19800000).toISOString().slice(0,10));
+    await assert.rejects(photo.get({src:'nasa'},1179,2556),/redirected off the allowed hosts|no picture/);}finally{global.fetch=real}});

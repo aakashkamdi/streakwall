@@ -1,0 +1,12 @@
+const A=window.ATHLETES,$=id=>document.getElementById(id);
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=(location.hash.slice(1)&&A.sports.some(s=>s.id===location.hash.slice(1)))?location.hash.slice(1):A.sports[0].id;
+const advHtml=p=>`<details class="adv"><summary>Advanced</summary><div class="f">${p.goal.weeks?`<div><label>Weeks to goal</label><input type="number" min="1" max="104" data-a="weeks" placeholder="${p.goal.weeks}" aria-label="Weeks to goal"></div>`:''}<div><label>Accent</label><select data-a="accent" aria-label="Accent"><option value="">Preset default</option><option>green</option><option>red</option><option>blue</option><option>amber</option><option>violet</option></select></div><div><label>Add a quote</label><select data-a="tone" aria-label="Quote tone"><option value="">No quote</option><option value="any">All kinds</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="hardcore">Hardcore</option><option value="empathy">Empathy</option></select></div></div></details>`;
+function show(id){cur=id;history.replaceState(null,'','#'+id);
+ $('tabs').innerHTML=A.sports.map(s=>`<button type="button" data-s="${s.id}" aria-pressed="${s.id===id}">${e(s.name)}</button>`).join('');
+ $('grid').innerHTML=A.presets.filter(p=>p.sport===id).map(p=>`<article class="pc"><h2>${e(p.name)}<span>${e(p.len)}</span></h2><p>${e(p.desc)}</p><div class="tr">${p.tracks?`<b>Strava:</b> ${e(p.tracks)}<br>`:''}${p.ticks?`<b>Your to do list:</b> ${e(p.ticks)}`:''}</div>${advHtml(p)}<a class="go" data-p="${e(p.id)}" href="/?preset=${encodeURIComponent(p.id)}#build">USE THIS PRESET</a></article>`).join('');
+ const qs=A.quotes.filter(x=>x.sport===id).sort(()=>Math.random()-.5).slice(0,3);
+ $('q').innerHTML=qs.length?`<h3>In their words</h3>`+qs.map(x=>`<figure><blockquote>\u201c${e(x.text)}\u201d</blockquote><figcaption><b>${e(x.who)}</b> · <a href="${e(x.url)}" target="_blank" rel="noopener noreferrer">${e(x.src)}</a></figcaption></figure>`).join(''):'';}
+$('grid').addEventListener('input',ev=>{const art=ev.target.closest('article');if(!art||!ev.target.dataset.a)return;const q=new URLSearchParams();art.querySelectorAll('[data-a]').forEach(i=>{if(i.value)q.set(i.dataset.a,i.value)});const g=art.querySelector('.go'),id=g.dataset.p;g.href='/?preset='+encodeURIComponent(id)+(q.toString()?'&'+q.toString():'')+'#build';});
+$('tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)show(b.dataset.s)});
+show(cur);
