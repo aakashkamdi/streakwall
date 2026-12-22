@@ -162,8 +162,11 @@ h2{margin:30px 0 10px}#build{margin-top:28px;padding-top:28px}.priv{margin-top:2
 <div class="copy"><input id="wd" type="password" placeholder="three random words, 12+ characters" autocomplete="new-password" style="flex:1"><button class="btn ghost sm" id="wdgo">Set word</button></div><p class="note" id="wdmsg" style="display:none"></p></div>
 <p class="note" id="rcno" style="display:none">No recovery code yet. Press Save once more to get one.</p>
 <h2>05 &nbsp; SET IT ON YOUR PHONE</h2>
-<p class="note">Step by step with screens: an iPhone Shortcut or an Android MacroDroid macro that runs every morning.</p>
-<a class="btn sm" id="gl" href="/guide.html" style="text-decoration:none;display:inline-block;margin-top:8px">OPEN THE SETUP GUIDE</a>
+<div class="adds" style="margin-top:0"><button class="btn sm" id="send" type="button">Send link to my phone</button><a class="btn ghost sm" id="sendwa" target="_blank" rel="noopener" style="text-decoration:none;display:none">WhatsApp it to me</a><a class="btn ghost sm" id="sendmail" style="text-decoration:none;display:none">Email it to me</a></div>
+<div class="adds"><button class="btn ghost sm" data-os="ios" type="button">iPhone or iPad</button><button class="btn ghost sm" data-os="android" type="button">Android</button></div>
+<ol class="st" id="steps" style="margin-top:12px"></ol>
+<p class="note" id="upd"><b>Changing it later is automatic.</b> Edit and save here any time: your phone picks up the change by itself next morning, with the same link. Nothing to redo. To see it right away, run the shortcut once (iPhone) or Test macro (Android).</p>
+<a class="btn ghost sm" id="gl" href="/guide.html" style="text-decoration:none;display:inline-block;margin-top:8px">Full guide with screens</a>
 <button class="btn ghost sm" id="del" style="color:var(--r);border-color:#3a1a14">Delete my data</button></div>
 </div>
 <div class="ph"><img id="pv" alt="Live preview of your wallpaper" loading="lazy" width="1179" height="2556"><p class="stat" id="pverr" role="status" aria-live="polite"></p><p class="stat" id="fitn" role="status" aria-live="polite" style="color:#e8a33d"></p><label class="gtog" style="margin-top:12px;display:flex;gap:10px;align-items:center"><input id="guide" type="checkbox" style="width:22px;min-height:22px;flex:none"> Show lock screen guide (clock, widgets, buttons)</label></div></main>
@@ -282,10 +285,30 @@ $('fwgo').onclick=async()=>{const m=$('fmsg');m.style.display='block';m.textCont
 $('fgo').onclick=async()=>{const m=$('fmsg');m.style.display='block';m.textContent='Checking...';const r=await api('/api/recover',{code:$('fcode').value});if(r.error){m.textContent=r.error;return}
  state.id=r.id;state.edit=r.edit;remember();m.textContent='Done. Your new private edit link is below. Copy your new recovery code too, the old code no longer works.';await load();show({},false);rcShow(r.recovery);$('rcno').style.display='none';$('res').scrollIntoView({behavior:'smooth'})};
 function show(r,silent){$('rcno').style.display=r.rc===false?'block':'none';if(r.recovery)rcShow(r.recovery);if(r.integ)state.integ=Object.assign({},state.integ,r.integ);state.conn=r.connected||{};state.keys=r.hasKeys||{};igRender();
- $('res').style.display='block';$('wl').textContent=location.origin+'/wallpaper.png?id='+state.id;$('el').textContent=location.origin+'/#'+state.id+'.'+state.edit;$('gl').href='/guide.html#'+state.id;
+ $('res').style.display='block';$('wl').textContent=location.origin+'/wallpaper.png?id='+state.id;$('el').textContent=location.origin+'/#'+state.id+'.'+state.edit;$('gl').href='/guide.html#'+state.id;phoneSteps();
  if(silent){prev();return}
  $('pv').src='/api/wallpaper?id='+state.id+'&t='+Date.now();$('res').scrollIntoView({behavior:'smooth'});}
 
+// Step 05: only the steps for this phone, with the link filled in. SHORTCUT_URL is the iCloud link of a shared Streakwall
+// Shortcut that asks for the wallpaper link when added; until it is set, iPhone gets the short manual steps.
+const SHORTCUT_URL='';
+let OS=null;
+function phoneSteps(os){if(os)OS=os;const ios=OS?OS==='ios':/iPhone|iPad/.test($('brand').value)||/iPhone|iPad|iPod/.test(navigator.userAgent);
+  document.querySelectorAll('[data-os]').forEach(b=>b.classList.toggle('ghost',b.dataset.os!==(ios?'ios':'android')));
+  const L=esc($('wl').textContent),cp=`<div class="copy"><code>${L}</code><button class="btn ghost sm" data-copy="wl" type="button">Copy</button></div>`;
+  const S=ios?(SHORTCUT_URL?[`Tap <a href="${SHORTCUT_URL}" style="color:var(--g)">Get the Streakwall Shortcut</a> and Add Shortcut. When it asks for your link, paste this:${cp}`,
+      'Open <b>Shortcuts</b>, then <b>Automation</b>, <b>+</b>, <b>Time of Day</b>. Pick 6:00 AM, <b>Daily</b>, <b>Run Immediately</b>, then choose <b>Streakwall</b>.','Run the Streakwall shortcut once now and lock your phone. Done.']
+    :[`Open <b>Shortcuts</b>, then <b>Automation</b>, <b>+</b>, <b>Time of Day</b>: 6:00 AM, <b>Daily</b>, <b>Run Immediately</b>, then <b>Create New Shortcut</b>.`,
+      `Add <b>Get Contents of URL</b> and paste your link:${cp}`,'Add <b>Set Wallpaper Photo</b>, choose <b>Lock Screen</b>, and turn off <b>Crop to Subject</b> and <b>Show Preview</b>.','Tap Done, run it once, and lock your phone. Done.'])
+   :['Install <b>MacroDroid</b> from Google Play and open it.',`Add Macro: trigger <b>Day/Time</b> 6:00, every day. Action <b>HTTP Request</b>, GET, with your link, and <b>Save response to file</b> Download/streakwall.png:${cp}`,
+      'Second action: <b>Set Wallpaper</b>, Image, <b>Lock screen</b>, the same file Download/streakwall.png.','Save, tap Test macro, and lock your phone. Set MacroDroid battery use to Unrestricted. Done.'];
+  $('steps').innerHTML=S.map(x=>`<li><div>${x}</div></li>`).join('');}
+document.addEventListener('click',e=>{const o=e.target.dataset&&e.target.dataset.os;if(o)phoneSteps(o)});
+// send the link to the phone: the phone's own share sheet, or WhatsApp and email on a computer
+$('send').onclick=async()=>{const u=$('wl').textContent,t='My Streakwall wallpaper link (keep it private): '+u;
+  if(navigator.share){try{await navigator.share({title:'Streakwall',text:t})}catch(e){}return}
+  $('sendwa').href='https://wa.me/?text='+encodeURIComponent(t);$('sendmail').href='mailto:?subject=Streakwall%20link&body='+encodeURIComponent(t);
+  $('sendwa').style.display=$('sendmail').style.display='inline-flex';$('send').style.display='none'};
 // phone picker: brand first, then the merged sizes inside it
 $('brand').innerHTML=DEVICES.brands().map(b=>`<option>${b}</option>`).join('');
 function setPhone(r){$('phone').value=r;$('pinfo').textContent='Wallpaper size: '+r.replace('x',' \u00d7 ')+' px'+(window.PH_CUSTOM?' (your own size)':'');frame(r);prev()}
