@@ -59,3 +59,9 @@ test('photo: an allowed image host that redirects elsewhere is refused',async()=
     :{ok:true,status:200,url:'http://169.254.169.254/latest/meta-data',headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1]).buffer};
   try{await store.del('ph:nasa::'+new Date(Date.now()+19800000).toISOString().slice(0,10));await store.del('phf:ph:nasa::'+new Date(Date.now()+19800000).toISOString().slice(0,10));
     await assert.rejects(photo.get({src:'nasa'},1179,2556),/redirected off the allowed hosts|no picture/);}finally{global.fetch=real}});
+
+test('Eddington card: E days of at least E km this year, and what the next one needs',()=>{
+  const {svg}=require('../lib/render'),{cleanCfg}=require('../lib/util');
+  const ride={'2026-03-01':5,'2026-03-02':4,'2026-03-03':4,'2026-03-04':3,'2026-03-05':9,'2025-12-30':50};// last year's 50 km does not count
+  const s=svg(cleanCfg({integ:{strava:true},cards:[{t:'edd',sport:'ride'}]}),{connected:true,dk:{run:{},ride,swim:{}},days:[],env:{}},new Date('2026-12-22T03:00:00Z'));
+  assert.match(s,/E = 4/);assert.match(s,/3 MORE DAYS OF 5\+ KM/);});

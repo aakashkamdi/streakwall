@@ -15,7 +15,7 @@ module.exports=async(req,res)=>{const p=q(req);
   cfg.cards=cfg.cards.filter(c=>!NEEDS[c.t]||(cfg.integ&&(cfg.integ[NEEDS[c.t]]||(NEEDS[c.t]==='strava'&&(cfg.integ.manual||cfg.integ.intervals)))));
   d.env=await envf(cfg.cards,!!sample).catch(()=>({}));if(!d.oura&&p.get('cfg'))d.oura={score:81,secs:27720};
   // preview only: sample training days (most days, a few missed) so the trained-days grid can be seen before connecting
-  if(p.get('cfg')&&!d.days){const t0=Date.now()+19800000;d.days=[];for(let i=0;i<400;i++)if(i%5!==3)d.days.push(new Date(t0-i*864e5).toISOString().slice(0,10));}
+  if(p.get('cfg')&&!d.days){const t0=Date.now()+19800000;d.days=[];d.dk={run:{},ride:{},swim:{}};for(let i=0;i<400;i++)if(i%5!==3){const k=new Date(t0-i*864e5).toISOString().slice(0,10);d.days.push(k);d.dk.run[k]=4+(i*7)%14;d.dk.ride[k]=15+(i*11)%70;}}
   // Photo look: today's picture at this screen's size; if it cannot be fetched, the wallpaper still draws on a dark ground
   if(cfg.look==='photo'){const [pw,ph]=cfg.phone.split('x').map(Number);d.photo=await require('../lib/photo').get(cfg.photo,pw,ph).catch(()=>null);}
   res.setHeader('content-type','image/png');res.setHeader('cache-control',(!p.get('cfg')&&!p.get('sample'))?'no-store':'public, s-maxage=900');res.setHeader('x-robots-tag','noindex');
