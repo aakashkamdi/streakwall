@@ -192,6 +192,10 @@
   {
    "source": "/photos",
    "destination": "/photos.html"
+  },
+  {
+   "source": "/done",
+   "destination": "/done.html"
   }
  ]
 }

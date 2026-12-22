@@ -19,6 +19,7 @@ module.exports=async(req,res)=>{const p=q(req);
   // Photo look: today's picture at this screen's size; if it cannot be fetched, the wallpaper still draws on a dark ground
   if(cfg.look==='photo'){const [pw,ph]=cfg.phone.split('x').map(Number);d.photo=await require('../lib/photo').get(cfg.photo,pw,ph).catch(()=>null);}
   res.setHeader('content-type','image/png');res.setHeader('cache-control',(!p.get('cfg')&&!p.get('sample'))?'no-store':'public, s-maxage=900');res.setHeader('x-robots-tag','noindex');
+  if(p.get('recap')==='1'){res.setHeader('content-disposition','inline; filename="streakwall-week.png"');return res.end(require('../lib/render').recapPng(cfg,d));}
   const buf=png(cfg,d,undefined,p.get('guide')==='1'&&!!p.get('cfg'));
   res.setHeader('x-dropped-cards',encodeURIComponent(((require('../lib/render').lastDropped)||[]).join('|')));
   res.end(buf);};

@@ -65,3 +65,13 @@ test('Eddington card: E days of at least E km this year, and what the next one n
   const ride={'2026-03-01':5,'2026-03-02':4,'2026-03-03':4,'2026-03-04':3,'2026-03-05':9,'2025-12-30':50};// last year's 50 km does not count
   const s=svg(cleanCfg({integ:{strava:true},cards:[{t:'edd',sport:'ride'}]}),{connected:true,dk:{run:{},ride,swim:{}},days:[],env:{}},new Date('2026-12-22T03:00:00Z'));
   assert.match(s,/E = 4/);assert.match(s,/3 MORE DAYS OF 5\+ KM/);});
+
+test('check-in: done lights today on the grid, undone clears it, restart bumps the attempt and needs the edit key',async()=>{
+  const log=require('../lib/acct/log'),call=async b=>{let out;const res={setHeader(){},end(x){out=JSON.parse(x)}};await log({method:'POST',headers:{},socket:{},body:b},res);return [res.statusCode,out]};
+  await store.set('u:K',{id:'K',eh:sha('E'),cfg:{goal:{name:'75 Hard',start:'2026-01-05',days:75},integ:{},cards:[]}});
+  assert.strictEqual((await call({id:'K',edit:'wrong',op:'done'}))[0],403);
+  let [,r]=await call({id:'K',edit:'E',op:'done'});assert.strictEqual(r.done,true);
+  assert.ok((await getData(await store.get('u:K'))).days.includes(r.today));
+  [,r]=await call({id:'K',edit:'E',op:'undone'});assert.strictEqual(r.done,false);
+  [,r]=await call({id:'K',edit:'E',op:'restart'});assert.strictEqual(r.attempt,2);assert.strictEqual(r.goal.start,r.today);
+  assert.strictEqual(cleanCfg((await store.get('u:K')).cfg).attempt,2);});

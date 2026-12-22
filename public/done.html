@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Today · Streakwall</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Today">
+<link rel="icon" href="/favicon.svg">
+<style>
+@font-face{font-family:'Inter';font-weight:200 800;font-display:swap;src:url(/fonts/Inter.ttf) format('truetype')}
+:root{--g:#9dc783;--m:#8f8b84;--l:#262626;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0a0a0a;color:#f1efeb;font:15px/1.55 'Inter',sans-serif}
+main{max-width:520px;margin:0 auto;padding:28px 18px 60px;min-height:100svh;display:flex;flex-direction:column}
+.k{color:var(--m);font-size:12px;letter-spacing:.2em;margin:0}
+h1{font:800 clamp(40px,12vw,64px)/.95 'Inter',sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:14px 0 6px;overflow-wrap:anywhere}
+.day{color:var(--g);font-weight:700;letter-spacing:.12em;margin:0 0 28px}
+#go{width:100%;min-height:42vh;border:2px solid var(--g);background:none;color:var(--g);font:800 clamp(30px,9vw,44px)/1.05 'Inter',sans-serif;letter-spacing:-.01em;cursor:pointer;text-transform:uppercase}
+#go.on{background:var(--g);color:#0a0a0a}#go:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.b{font:600 13px 'Inter',sans-serif;letter-spacing:.06em;color:#f1efeb;background:none;border:1px solid var(--l);padding:12px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.b.r{color:#ff6b55;border-color:#3a1a14}
+.note{color:var(--m);font-size:14px;margin:18px 0 0}#msg{min-height:22px}
+</style></head><body><main>
+<p class="k">STREAKWALL · TODAY</p>
+<h1 id="name">…</h1><p class="day" id="day"></p>
+<button id="go" type="button" disabled>I did it today</button>
+<p class="note" id="msg" role="status" aria-live="polite"></p>
+<div class="row"><a class="b" id="recap" target="_blank" rel="noopener">This week's recap image</a><button class="b r" id="restart" type="button" style="display:none">Missed a day? Restart</button></div>
+<p class="note"><b>Keep this page on your home screen</b> (Share, then Add to Home Screen) and tap the button each day. Done days light up on your wallpaper the next time it updates. This page holds your private edit key: do not share its link.</p>
+</main><script src="/js/done.js"></script></body></html>
