@@ -75,16 +75,35 @@ details.tp,details.more{border:0;border-bottom:1px solid var(--l);padding:0;marg
 h2{margin:30px 0 10px}#build{margin-top:28px;padding-top:28px}.priv{margin-top:28px}footer{margin-top:32px}#faq{margin-top:40px}
 .note{font-size:12.5px}
 @media(max-width:560px){.hero h1{margin-top:4px}.how1{margin-top:18px}}
+
+/* hero, loud version: giant type, an outlined word, a fan of live sample wallpapers, a moving ticker of the looks */
+.hx{max-width:1040px;margin:0 auto;padding:28px 24px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.mega{font:800 clamp(58px,9.5vw,118px)/.88 'Inter',system-ui,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:16px 0 18px}
+/* outline word: fill with the page colour over a doubled stroke, so the font's inner overlap lines do not show */
+.mega .ol{color:#0a0a0a;-webkit-text-stroke:4px #f1efeb;paint-order:stroke fill}.mega .ac{color:var(--g)}
+.fan{position:relative;margin:0;height:clamp(340px,46vw,560px)}
+.fan img{position:absolute;bottom:0;width:46%;height:auto;border-radius:26px;border:1px solid #2a2a2a;background:#0f0f0f;box-shadow:0 30px 80px rgba(0,0,0,.7);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.fan .p1{left:0;transform:rotate(-10deg) translateY(16px)}.fan .p3{right:0;transform:rotate(10deg) translateY(16px)}
+.fan .p2{left:27%;z-index:2;bottom:28px;animation:fl 6s ease-in-out infinite}
+.fan:hover .p1{transform:rotate(-15deg) translate(-18px,8px)}.fan:hover .p3{transform:rotate(15deg) translate(18px,8px)}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.tick{overflow:hidden;white-space:nowrap;border-block:1px solid var(--l);margin:34px 0 0}
+.tick div{display:inline-block;padding:16px 0;font:800 clamp(18px,2.6vw,26px) 'Inter',sans-serif;letter-spacing:.06em;color:#3b3b3b;animation:mq 45s linear infinite}
+.tick .a{color:var(--g)}@keyframes mq{to{transform:translateX(-50%)}}
+/* phones: the sample wallpapers sit right under the headline, before the button and the lost-link box */
+@media(max-width:860px){.hx{display:flex;flex-direction:column;gap:0}.hx .ht{display:contents}.hx .kick{order:1}.hx .mega{order:2}.hx .fan{order:3;height:auto;aspect-ratio:1/1.18;max-width:420px;width:100%;margin:14px auto 18px}.hx .kick{text-align:left;align-self:flex-start}.hx .lead{order:4}.hx .cta{order:5}.hx .how1{order:6}.hx #forgot{order:7}}
+@media(prefers-reduced-motion:reduce){.tick div,.fan .p2{animation:none}.fan img{transition:none}}
 </style></head><body>
 <header><span>STREAKWALL</span><nav><a href="/guide.html">Guide</a><a href="/athletes">Athletes</a><a href="/vision">Vision board</a><a href="/quotes">Quotes</a><a href="/photos">Photos</a><a href="#faq">FAQ</a></nav></header>
-<section class="hero"><div class="ht">
+<section class="hx"><div class="ht">
 <p class="kick">FREE · NO ACCOUNT · NO ADS</p>
-<h1>Streakwall<i>Your goal, on your lock screen. Every day.</i></h1>
-<p class="lead">A wallpaper that updates itself each morning: a countdown, a streak grid, and only the stats you choose. Works on iPhone and Android.</p>
-<details id="forgot" style="margin:14px 0"><summary>Lost your edit link?</summary><p class="note">Type the recovery code you saved at setup. You get a new private edit link, and the old one stops working.</p><div class="copy"><input id="fcode" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1"><button class="btn sm" id="fgo" style="margin:0">Get my link</button></div><p class="note">Or use your secret word, if you set one, together with your wallpaper link. The link is in your phone's Shortcut or automation.</p><input id="fwl" aria-label="Your wallpaper link" placeholder="your wallpaper link" autocomplete="off" spellcheck="false" style="margin-bottom:8px"><div class="copy"><input id="fword" type="password" placeholder="your secret word" autocomplete="off" style="flex:1"><button class="btn sm" id="fwgo" style="margin:0">Get my link</button></div><p class="note" id="fmsg" style="display:none"></p></details>
+<h1 class="mega">Your <span class="ol">goal</span><br>on your lock <span class="ac">screen.</span></h1>
+<p class="lead">A wallpaper that redraws itself every morning: your countdown, your streak, your km. Set it once, then forget it.</p>
 <div class="cta"><a class="btn big" href="#build" id="make">MAKE MINE</a><a class="alt" href="/guide.html">How it works</a></div>
 <p class="how1">Pick a goal, get one private link, add it to your phone. <a href="/athletes">Athlete setup</a></p>
-</div><figure class="hp"><picture><source type="image/webp" srcset="/sample-480.webp 480w, /sample-720.webp 720w" sizes="(max-width:560px) 250px, (max-width:860px) 230px, 300px"><img src="/sample.png" width="720" height="1561" alt="Sample Streakwall lock screen with a half marathon countdown, day grid and stat cards" fetchpriority="high"></picture><figcaption>Sample. Yours uses your own goal.</figcaption></figure></section>
+<details id="forgot" style="margin:14px 0"><summary>Lost your edit link?</summary><p class="note">Type the recovery code you saved at setup. You get a new private edit link, and the old one stops working.</p><div class="copy"><input id="fcode" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1"><button class="btn sm" id="fgo" style="margin:0">Get my link</button></div><p class="note">Or use your secret word, if you set one, together with your wallpaper link. The link is in your phone's Shortcut or automation.</p><input id="fwl" aria-label="Your wallpaper link" placeholder="your wallpaper link" autocomplete="off" spellcheck="false" style="margin-bottom:8px"><div class="copy"><input id="fword" type="password" placeholder="your secret word" autocomplete="off" style="flex:1"><button class="btn sm" id="fwgo" style="margin:0">Get my link</button></div><p class="note" id="fmsg" style="display:none"></p></details>
+</div><figure class="fan" aria-label="Three sample wallpapers: Noir, Volt and Day grid"><img class="p1" src="/api/wallpaper?sample=1&amp;look=noir" width="1179" height="2556" alt="Noir look" loading="lazy"><img class="p2" src="/api/wallpaper?sample=1&amp;look=volt" width="1179" height="2556" alt="Volt look" fetchpriority="high"><img class="p3" src="/api/wallpaper?sample=1" width="1179" height="2556" alt="Day grid look" loading="lazy"></figure></section>
+<div class="tick" aria-hidden="true"><div><span>DAY GRID</span> / <span class=a>NOIR</span> / <span>VOLT</span> / <span>EDITORIAL</span> / <span class=a>TRACK</span> / <span>PHOTO</span> / <span>QUIET</span> / <span class=a>LINE</span> / <span>RING</span> / <span>DOTS</span> / <span class=a>MINIMAL</span> / <span>BIG COUNTDOWN</span> / <span>DAY GRID</span> / <span class=a>NOIR</span> / <span>VOLT</span> / <span>EDITORIAL</span> / <span class=a>TRACK</span> / <span>PHOTO</span> / <span>QUIET</span> / <span class=a>LINE</span> / <span>RING</span> / <span>DOTS</span> / <span class=a>MINIMAL</span> / <span>BIG COUNTDOWN</span> /</div></div>
 <main id="build"><div>
 <details class="tp"><summary>Start from a template</summary>
 <div id="tpls" style="display:flex;gap:8px;flex-wrap:wrap"></div><select id="moregoals" aria-label="More goals" style="margin-top:8px"></select><p class="note" id="tdesc">One tap fills in the goal and cards. Everything stays editable.</p></details>
