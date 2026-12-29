@@ -13,17 +13,29 @@ main{max-width:520px;margin:0 auto;padding:28px 18px 60px;min-height:100svh;disp
 .k{color:var(--m);font-size:12px;letter-spacing:.2em;margin:0}
 h1{font:800 clamp(40px,12vw,64px)/.95 'Inter',sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:14px 0 6px;overflow-wrap:anywhere}
 .day{color:var(--g);font-weight:700;letter-spacing:.12em;margin:0 0 28px}
-#go{width:100%;min-height:42vh;border:2px solid var(--g);background:none;color:var(--g);font:800 clamp(30px,9vw,44px)/1.05 'Inter',sans-serif;letter-spacing:-.01em;cursor:pointer;text-transform:uppercase}
+#go{width:100%;min-height:26vh;border:2px solid var(--g);background:none;color:var(--g);font:800 clamp(30px,9vw,44px)/1.05 'Inter',sans-serif;letter-spacing:-.01em;cursor:pointer;text-transform:uppercase}
 #go.on{background:var(--g);color:#0a0a0a}#go:disabled{opacity:.5}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .b{font:600 13px 'Inter',sans-serif;letter-spacing:.06em;color:#f1efeb;background:none;border:1px solid var(--l);padding:12px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .b.r{color:#ff6b55;border-color:#3a1a14}
 .note{color:var(--m);font-size:14px;margin:18px 0 0}#msg{min-height:22px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:18px}
+.wk button{background:none;border:1px solid var(--l);color:var(--m);font:600 13px/1.3 'Inter',sans-serif;padding:10px 0;min-height:54px;cursor:pointer}
+.wk button.on{background:var(--g);border-color:var(--g);color:#0a0a0a}.wk button:last-child{outline:1px solid #f1efeb;outline-offset:2px}
+h2{font:600 12px 'Inter',sans-serif;letter-spacing:.16em;color:var(--m);margin:28px 0 4px;text-transform:uppercase}
+.it{display:flex;gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--l);cursor:pointer;font-size:16px}.it input{width:24px;height:24px;flex:none;accent-color:var(--g)}.it input:checked+span{color:var(--m);text-decoration:line-through}
+.km{display:flex;gap:8px;margin-top:8px}.km select,.km input{font:16px 'Inter',sans-serif;color:#f1efeb;background:#0f0f0f;border:1px solid var(--l);border-radius:0;padding:10px;min-height:46px;min-width:0;flex:1}
+#fill{border:1px solid var(--g);padding:14px;margin-top:18px}#fill p{margin:0 0 10px}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 </style></head><body><main>
 <p class="k">STREAKWALL · TODAY</p>
 <h1 id="name">…</h1><p class="day" id="day"></p>
 <button id="go" type="button" disabled>I did it today</button>
 <p class="note" id="msg" role="status" aria-live="polite"></p>
-<div class="row"><a class="b" id="recap" target="_blank" rel="noopener">This week's recap image</a><button class="b r" id="restart" type="button" style="display:none">Missed a day? Restart</button></div>
-<p class="note"><b>Keep this page on your home screen</b> (Share, then Add to Home Screen) and tap the button each day. Done days light up on your wallpaper the next time it updates. This page holds your private edit key: do not share its link.</p>
+<div class="wk" id="wk" role="group" aria-label="Last 7 days, tap to change"></div>
+<div id="fill" hidden><p>Your grid fills every day that passes, done or not.</p><button class="b" id="fillgo" type="button">Light only the days I do</button></div>
+<div id="lists"></div>
+<div id="kmbox" hidden><h2>Log km</h2><div class="km"><select id="sp" aria-label="Sport"><option value="run">Run</option><option value="ride">Ride</option><option value="swim">Swim</option></select><input id="km" aria-label="Distance in km" type="number" inputmode="decimal" min="0" step="0.1" placeholder="km"><button class="b" id="kmgo" type="button">Log</button></div><p class="note" id="kmw" style="margin-top:8px"></p></div>
+<div class="row"><a class="b" id="edit" href="/">Edit wallpaper</a><a class="b" id="recap" target="_blank" rel="noopener">This week's recap image</a><button class="b r" id="restart" type="button" style="display:none">Missed a day? Restart</button></div>
+<p class="note"><b>Keep this page on your home screen</b> (Share, then Add to Home Screen) and tap the button each day. Forgot yesterday? Tap it in the week above. Changes show on your wallpaper the next time it updates. This page holds your private edit key: do not share its link.</p>
 </main><script src="/js/done.js"></script></body></html>

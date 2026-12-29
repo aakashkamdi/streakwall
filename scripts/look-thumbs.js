@@ -1,0 +1,6 @@
+// Draws one small sample per look for the builder's look picker: node scripts/look-thumbs.js <out dir>. Then crop to the design and save as webp.
+const fs=require('fs'),path=require('path'),{png}=require('../lib/render'),{cleanCfg}=require('../lib/util');
+const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8'),sel=/<select id="look"[^>]*>(.*?)<\/select>/s.exec(html)[1];
+const now=new Date('2027-01-06T03:00:00Z'),D=n=>new Date(now.getTime()+n*864e5).toISOString().slice(0,10);
+for(const [,look] of sel.matchAll(/value="(\w+)"/g)){const photo=look==='photo'?{href:'data:image/svg+xml;base64,'+Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="868"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#27406b"/><stop offset=".5" stop-color="#d98a5b"/><stop offset="1" stop-color="#1b1f2b"/></linearGradient></defs><rect width="400" height="868" fill="url(#a)"/><path d="M0 560L130 380L220 500L300 420L400 540V868H0Z" fill="#161a26"/></svg>').toString('base64'),credit:''}:null;
+ fs.writeFileSync(path.join(process.argv[2],look+'.png'),png(cleanCfg({look,phone:'600x1301',goal:{name:'Marathon',date:D(54),start:D(-66)},cards:[]}),{photo,days:[],env:{}},now));}

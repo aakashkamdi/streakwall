@@ -75,3 +75,16 @@ test('check-in: done lights today on the grid, undone clears it, restart bumps t
   [,r]=await call({id:'K',edit:'E',op:'undone'});assert.strictEqual(r.done,false);
   [,r]=await call({id:'K',edit:'E',op:'restart'});assert.strictEqual(r.attempt,2);assert.strictEqual(r.goal.start,r.today);
   assert.strictEqual(cleanCfg((await store.get('u:K')).cfg).attempt,2);});
+
+test('check-in: a daily list is ticked for one day only, a changed list is never ticked wrongly, the grid switch is saved',async()=>{
+  const log=require('../lib/acct/log'),{svg}=require('../lib/render'),call=async b=>{let out;const res={setHeader(){},end(x){out=JSON.parse(x)}};await log({method:'POST',headers:{},socket:{},body:Object.assign({id:'L',edit:'E'},b)},res);return [res.statusCode,out]};
+  const cfg=cleanCfg({goal:{name:'G'},cards:[{t:'list',daily:true,items:[{text:'Read'}]},{t:'list',items:[{text:'Once'}]}]});
+  await store.set('u:L',{id:'L',eh:sha('E'),cfg});
+  assert.strictEqual((await call({op:'tick',card:0,item:0,text:'Other',on:true}))[0],409);
+  assert.strictEqual((await call({op:'tick',card:9,item:0,text:'Read',on:true}))[0],409);
+  await call({op:'tick',card:1,item:0,text:'Once',on:true});
+  let [,r]=await call({op:'tick',card:0,item:0,text:'Read',on:true});assert.ok(r.lists.every(l=>l.items[0].on));
+  const saved=cleanCfg((await store.get('u:L')).cfg),done=n=>(svg(saved,{days:[],env:{}},new Date(Date.now()+n*864e5)).match(/1\/1 DONE/g)||[]).length;
+  assert.strictEqual(done(0),2);assert.strictEqual(done(1),1);// next day only the one-off list stays ticked
+  [,r]=await call({op:'fill'});assert.strictEqual(r.fill,'trained');
+  const y=r.last7[5].date;[,r]=await call({op:'done',date:y});assert.strictEqual(r.streak,1);assert.strictEqual(r.last7[5].done,true);});
