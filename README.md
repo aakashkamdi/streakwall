@@ -40,7 +40,7 @@ Good first changes: a new phone size, clearer guide wording, a new look, a new c
 | --- | --- |
 | **Goal** | Countdown to a date, or a challenge of N days with a streak grid. The grid picks columns so the last row is never a lone dot. |
 | **Looks** | Day grid, big countdown, ring, signboard and stride, with a green, red, blue, amber or violet accent. Any phone size, iPhone and Android presets. Optional filler (small quote or progress bar) for leftover space. |
-| **Cards** | Daily rules, birthday, run goal, weekly plan, mileage, athlete stats (this or last week, this or last month, next week), nutrition, a list, weather, sun times, days since. Up to 6 per wallpaper. Progress reads as km left, percent or done of total. |
+| **Cards** | Daily rules, birthday, run goal, weekly plan, mileage, athlete stats (this or last week, this or last month, next week), nutrition, a list, days since. Up to 6 per wallpaper. Progress reads as km left, percent or done of total. |
 | **Stats** | Strava, WHOOP, Oura, COROS and Garmin, each off until you switch it on. No watch connected? Log run, ride and swim km by hand. |
 | **Vision board** | Pick or type your lines, choose a shape per tile (small, wide, tall, big), and the board packs itself around them. Month, quarter, 6 month and year boards, four styles including Night blue. It lives in your browser and travels inside the wallpaper link. |
 | **Quote wallpapers** | A quote of the day from a bank of sourced quotes, in four styles, with optional days-left lines. |

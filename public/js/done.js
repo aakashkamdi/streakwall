@@ -19,7 +19,7 @@ function paint(r){S=r;const g=r.goal,s0=g.start?dayOne(g):0,day=s0?Math.floor((D
 async function act(op,x,ok){if(busy)return;busy=true;let r;try{r=await call(op,x)}catch(e){r={error:'No connection. Try again.'}}busy=false;
   if(r.error){$('msg').textContent=r.error==='bad link'?'This link does not work. Open your edit link on the setup page and copy the check-in link again.':r.error;if(S)paint(S);return false}
   paint(r);$('msg').textContent=typeof ok==='function'?ok(r):ok||'';return true}
-if(!ID||!EDIT){$('name').textContent='Today';$('msg').textContent='Open this page from the check-in link on your setup page.'}else act('list');
+if(!ID||!EDIT){$('name').textContent='Today';$('msg').innerHTML='<a href="/#login">Log in</a> first, or open this page from the check-in link on your setup page.'}else act('list');
 $('go').onclick=()=>{$('go').disabled=true;act(S&&S.done?'undone':'done',{},r=>r.done?'Nice. Tap again to undo.':'Undone.')};
 $('wk').onclick=e=>{const b=e.target.closest('[data-d]');if(b)act(b.className==='on'?'undone':'done',{date:b.dataset.d})};
 $('lists').onchange=e=>{const i=e.target,l=S.lists.find(x=>x.card===+i.dataset.c);act('tick',{card:+i.dataset.c,item:+i.dataset.k,text:l.items[+i.dataset.k].text,on:i.checked})};

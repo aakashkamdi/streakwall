@@ -138,6 +138,10 @@
  ],
  "rewrites": [
   {
+   "source": "/api/login",
+   "destination": "/api/acct?a=login"
+  },
+  {
    "source": "/api/setword",
    "destination": "/api/acct?a=setword"
   },

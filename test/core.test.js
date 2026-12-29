@@ -88,3 +88,23 @@ test('check-in: a daily list is ticked for one day only, a changed list is never
   assert.strictEqual(done(0),2);assert.strictEqual(done(1),1);// next day only the one-off list stays ticked
   [,r]=await call({op:'fill'});assert.strictEqual(r.fill,'trained');
   const y=r.last7[5].date;[,r]=await call({op:'done',date:y});assert.strictEqual(r.streak,1);assert.strictEqual(r.last7[5].done,true);});
+
+test('login: right password opens the setup, nothing else does, and links keep working',async()=>{
+  const A=n=>require('../lib/acct/'+n),call=async(n,b)=>{let out;const res={setHeader(){},end(x){out=JSON.parse(x)}};await A(n)({method:'POST',headers:{'x-real-ip':'t'+Math.random()},socket:{},body:b},res);return [res.statusCode,out]};
+  const code='AAAAABBBBBCCCCCDDDDD',mk=(id,x)=>store.set('u:'+id,Object.assign({id,eh:sha('E'+id),cfg:{goal:{name:'G'},cards:[]},sec:''},x));
+  await mk('LA',{rch:sha(code)});await store.set('rc:'+sha(code),{id:'LA'});await mk('LB');
+  const set=(id,edit,user,pass)=>call('login',{id,edit,user,pass}),P='correct horse 9';
+  assert.strictEqual((await set('LA','wrong','sam',P))[0],403);assert.strictEqual((await set('LA','ELA','sam','short'))[0],400);
+  assert.strictEqual((await set('LA','ELA','Sam',P))[0],200);assert.strictEqual((await set('LB','ELB','sam',P))[0],409);
+  assert.deepStrictEqual((await call('login',{user:'SAM',pass:P}))[1],{id:'LA',edit:'ELA'});
+  assert.ok(!JSON.stringify(await store.get('lg:sam')).includes(P)&&!JSON.stringify(await store.get('lg:sam')).includes('ELA'));
+  assert.strictEqual((await call('login',{user:'nobody',pass:P}))[0],403);
+  await set('LA','ELA','sam2',P);assert.strictEqual((await call('login',{user:'sam',pass:P}))[0],403);// renamed: the old name is free
+  for(let i=0;i<10;i++)assert.strictEqual((await call('login',{user:'sam2',pass:'nope nope '+i}))[0],403);
+  assert.strictEqual((await call('login',{user:'sam2',pass:P}))[0],429);
+  const [,r]=await call('recover',{code});assert.ok(r.edit);assert.strictEqual(await store.get('lg:sam2'),null);// recovery ends old access
+  await set('LA',r.edit,'sam2',P);assert.strictEqual((await call('login',{user:'sam2',pass:P}))[1].edit,r.edit);
+  await call('delete',{id:'LA',edit:r.edit});assert.strictEqual((await call('login',{user:'sam2',pass:P}))[0],403);assert.strictEqual(await store.get('lg:sam2'),null);});
+
+test('a sourced quote stays the same all day',()=>{const {svg}=require('../lib/render');const c=cleanCfg({goal:{name:'G'},cards:[{t:'quote',tone:'any'}]}),at=h=>svg(c,{days:[],env:{}},new Date('2026-12-15T'+h+':00:00Z'));
+  assert.strictEqual(at('01'),at('16'));assert.notStrictEqual(at('01').match(/\u201c[^<]*/)[0],svg(c,{days:[],env:{}},new Date('2026-12-16T01:00:00Z')).match(/\u201c[^<]*/)[0]);});
