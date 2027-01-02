@@ -17,7 +17,7 @@ module.exports=async(req,res)=>{const p=q(req);
   // preview only: sample training days (most days, a few missed) so the trained-days grid can be seen before connecting
   if(p.get('cfg')&&!d.days){const t0=Date.now()+19800000;d.days=[];d.dk={run:{},ride:{},swim:{}};for(let i=0;i<400;i++)if(i%5!==3){const k=new Date(t0-i*864e5).toISOString().slice(0,10);d.days.push(k);d.dk.run[k]=4+(i*7)%14;d.dk.ride[k]=15+(i*11)%70;}}
   // Photo look: today's picture at this screen's size; if it cannot be fetched, the wallpaper still draws on a dark ground
-  if(cfg.look==='photo'){const [pw,ph]=cfg.phone.split('x').map(Number);d.photo=await require('../lib/photo').get(cfg.photo,pw,ph).catch(()=>null);}
+  if(cfg.look==='photo'){const [pw,ph]=cfg.phone.split('x').map(Number);d.photo=await require('../lib/photo').get(cfg.photo,pw,ph).catch(()=>null);if(!d.photo)res.setHeader('x-photo','none');}
   res.setHeader('content-type','image/png');res.setHeader('cache-control',(!p.get('cfg')&&!p.get('sample'))?'no-store':'public, s-maxage=900');res.setHeader('x-robots-tag','noindex');
   if(p.get('recap')==='1'){res.setHeader('content-disposition','inline; filename="streakwall-week.png"');return res.end(require('../lib/render').recapPng(cfg,d));}
   const buf=png(cfg,d,undefined,p.get('guide')==='1'&&!!p.get('cfg'));

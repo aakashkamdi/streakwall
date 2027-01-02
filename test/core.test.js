@@ -108,3 +108,17 @@ test('login: right password opens the setup, nothing else does, and links keep w
 
 test('a sourced quote stays the same all day',()=>{const {svg}=require('../lib/render');const c=cleanCfg({goal:{name:'G'},cards:[{t:'quote',tone:'any'}]}),at=h=>svg(c,{days:[],env:{}},new Date('2026-12-15T'+h+':00:00Z'));
   assert.strictEqual(at('01'),at('16'));assert.notStrictEqual(at('01').match(/\u201c[^<]*/)[0],svg(c,{days:[],env:{}},new Date('2026-12-16T01:00:00Z')).match(/\u201c[^<]*/)[0]);});
+
+test('photo: a Pinterest board link is read safely, one pin a day, nothing stored',async()=>{
+  const photo=require('../lib/photo'),b=photo.board,real=global.fetch;
+  for(const x of ['https://www.pinterest.com/nasa/earth/','https://in.pinterest.com/nasa/earth/?invite=1','pinterest.co.uk/nasa/earth','nasa/earth'])assert.strictEqual(b(x),'nasa/earth');
+  assert.strictEqual(b('https://www.pinterest.com/nasa/'),'nasa/feed');assert.strictEqual(b('nasa/_saved/'),'nasa/feed');
+  for(const x of ['','https://pin.it/abc123','https://evil.example/nasa/earth','https://www.pinterest.com/pin/123/','https://pinterest.com@evil.example/x','nasa/..%2f..','http://169.254.169.254/x',null,{}])assert.strictEqual(b(x),'',String(x));
+  assert.deepStrictEqual(cleanCfg({look:'photo',photo:{src:'pinterest',theme:'https://www.pinterest.com/nasa/earth/'}}).photo,{src:'pinterest',theme:'nasa/earth'});
+  const seen=[],before=fs.readFileSync(process.env.LOCAL_STORE,'utf8');
+  global.fetch=async u=>{seen.push(String(u));return /\.rss$/.test(u)?{ok:true,status:200,text:async()=>['aa/1.jpg','bb/2.jpg','cc/3.jpg'].map(p=>'&lt;img src=&quot;https://i.pinimg.com/236x/'+p+'&quot;&gt;').join('')}
+    :/1200x/.test(u)?{ok:false,status:403,url:String(u),headers:new Map()}:{ok:true,status:200,url:String(u),headers:new Map([['content-type','image/jpeg']]),arrayBuffer:async()=>new Uint8Array([1]).buffer}};
+  try{const p=await photo.get({src:'pinterest',theme:'nasa/earth'},1179,2556);assert.match(p.href,/^data:image\/jpeg/);assert.strictEqual(p.credit,'Pinterest \u00b7 nasa/earth');
+    assert.strictEqual(seen[0],'https://www.pinterest.com/nasa/earth.rss');assert.ok(seen.every(u=>/^https:\/\/(www\.pinterest\.com|i\.pinimg\.com)\//.test(u)));
+    await assert.rejects(photo.get({src:'pinterest',theme:'https://evil.example/a/b'},1179,2556));
+    assert.strictEqual(fs.readFileSync(process.env.LOCAL_STORE,'utf8'),before);}finally{global.fetch=real}});

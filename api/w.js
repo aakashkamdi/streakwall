@@ -11,7 +11,7 @@ module.exports=async(req,res)=>{const u=new URL(req.url,'http://x'),p=u.searchPa
   if(mode==='rotate'){const want=(p.get('rot')||MODES.join(',')).split(',').filter(m=>MODES.includes(m)&&(m!=='streak'||p.get('id'))&&(m!=='vision'||p.get('vb')));
     const l=want.length?want:['quotes'];mode=l[Math.floor((Date.now()+19800000)/864e5)%l.length]}
   if(mode==='quote')mode='quotes';
-  // photo: the quote wallpaper over today's picture (src=nasa|openverse, theme=...)
+  // photo: the quote wallpaper over today's picture (src=nasa|openverse|..., theme=...; src=pinterest, theme=user/board)
   if(mode==='photo'){p.set('style','photo');mode='quotes';}
   if(mode==='streak'){if(!p.get('id')){res.statusCode=404;return res.end('missing id')}req.url='/api/wallpaper?id='+encodeURIComponent(p.get('id'));return streak(req,res)}
   if(!p.get('phone'))p.set('phone','1080x2400');
